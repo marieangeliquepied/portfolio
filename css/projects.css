@@ -1,0 +1,360 @@
+/* ============================================================
+   PROJETS — cartes-dossiers + popup détaillée
+   ============================================================ */
+
+:root {
+    --folder-light: #F9A8D4;
+    --folder: #F472B6;
+    --folder-dark: #EC4899;
+    --paper: #FFFFFF;
+}
+
+[data-theme="dark"] {
+    --folder-light: #F472B6;
+    --folder: #EC4899;
+    --folder-dark: #DB2777;
+    --paper: #F4F1F7;
+}
+
+/* Grille un peu plus resserrée pour les dossiers */
+.projects__grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    justify-items: center;
+}
+
+/* ---------- Carte-dossier ---------- */
+
+.project-folder {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem 0.5rem 1.25rem;
+    width: 100%;
+    max-width: 240px;
+    border-radius: 18px;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Zone cliquable qui couvre toute la carte (accessible au clavier) */
+.project-folder__trigger {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+.project-folder__trigger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* ---------- Le dossier (décoratif) ---------- */
+
+.folder {
+    position: relative;
+    display: block;
+    width: 172px;
+    height: 128px;
+    margin-inline: auto;
+    /* purement décoratif : ne doit pas intercepter les clics du bouton */
+    pointer-events: none;
+}
+
+.folder__tab {
+    position: absolute;
+    top: 0;
+    left: 16px;
+    width: 66px;
+    height: 26px;
+    background: var(--folder-dark);
+    border-radius: 12px 12px 0 0;
+    z-index: 0;
+}
+
+.folder__back {
+    position: absolute;
+    top: 18px;
+    inset-inline: 0;
+    bottom: 0;
+    background: linear-gradient(160deg, var(--folder), var(--folder-dark));
+    border-radius: 16px;
+    z-index: 1;
+    box-shadow: 0 14px 28px rgba(190, 24, 93, 0.22);
+}
+
+.folder__paper {
+    position: absolute;
+    inset-inline: 16px;
+    bottom: 16px;
+    height: 78px;
+    background: var(--paper);
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(17, 24, 39, 0.14);
+    z-index: 2;
+    transform-origin: bottom center;
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* Petits traits pour évoquer du texte sur les feuilles */
+.folder__paper::before,
+.folder__paper::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(17, 24, 39, 0.10);
+}
+
+.folder__paper::before { top: 14px; }
+.folder__paper::after { top: 24px; right: 32px; }
+
+.folder__paper--a { inset-inline: 22px 26px; }
+.folder__paper--b { inset-inline: 16px; height: 82px; }
+.folder__paper--c { inset-inline: 26px 22px; }
+
+.folder__front {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 74px;
+    background: linear-gradient(160deg, var(--folder-light), var(--folder));
+    border-radius: 16px;
+    z-index: 3;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Libellé ---------- */
+
+.project-folder__label {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.project-folder__title {
+    font-size: 1.15rem;
+}
+
+/* Le badge statut réutilise .project-card__status (align-self: flex-start) :
+   on le recentre dans le libellé et le header de la popup. */
+.project-folder__label .project-card__status,
+.modal__status {
+    align-self: center;
+}
+
+.project-folder__hint {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-strong);
+}
+
+.project-folder__hint::after {
+    content: " →";
+}
+
+/* ---------- Animation au survol / focus (mouvement autorisé) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .project-folder:hover,
+    .project-folder:focus-within {
+        transform: translateY(-6px);
+    }
+
+    .project-folder:hover .folder__paper--a,
+    .project-folder:focus-within .folder__paper--a {
+        transform: translateY(-18px) rotate(-8deg);
+    }
+
+    .project-folder:hover .folder__paper--b,
+    .project-folder:focus-within .folder__paper--b {
+        transform: translateY(-30px);
+    }
+
+    .project-folder:hover .folder__paper--c,
+    .project-folder:focus-within .folder__paper--c {
+        transform: translateY(-18px) rotate(8deg);
+    }
+
+    .project-folder:hover .folder__front,
+    .project-folder:focus-within .folder__front {
+        transform: translateY(3px);
+    }
+}
+
+.project-folder:hover .project-folder__hint,
+.project-folder:focus-within .project-folder__hint {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   POPUP (modale)
+   ============================================================ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+.modal__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 2rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+
+.modal__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+.modal__close:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.modal__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding-right: 2.5rem;
+}
+
+.modal__title {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+}
+
+.modal__body {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1.25rem;
+    font-size: 1.05rem;
+    color: var(--text-light);
+}
+
+.modal__body .project-card__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.project-details__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+/* ---------- Galerie de captures ---------- */
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.6rem;
+}
+
+.project-gallery__img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.project-gallery__empty {
+    grid-column: 1 / -1;
+    padding: 1.75rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--text-light);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+/* ---------- Animation d'ouverture (mouvement autorisé) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .modal {
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .modal.is-open {
+        opacity: 1;
+    }
+
+    .modal__dialog {
+        transform: translateY(12px) scale(0.98);
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .modal.is-open .modal__dialog {
+        transform: none;
+    }
+}
+
+/* ---------- Utilitaire lecteurs d'écran ---------- */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Verrou de défilement quand une popup est ouverte */
+body.modal-open {
+    overflow: hidden;
+}

@@ -42,6 +42,12 @@
             if (typeof v === "string") el.textContent = v;
         });
 
+        // aria-label traduits (ex. bouton de fermeture de la popup)
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+            const v = resolve(dict, el.getAttribute("data-i18n-aria"));
+            if (typeof v === "string") el.setAttribute("aria-label", v);
+        });
+
         const title = resolve(dict, "meta.title");
         if (typeof title === "string") document.title = title;
 

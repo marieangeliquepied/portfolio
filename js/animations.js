@@ -33,7 +33,7 @@
         ".skills h2",
         ".skill-group",
         ".projects h2",
-        ".project-card",
+        ".project-folder",
         ".experience h2",
         ".experience-item",
         ".education h2",
