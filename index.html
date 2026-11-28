@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/projects.css">
     <link rel="stylesheet" href="css/responsive.css">
 
     <!-- Anti-flash : pose le thème sur <html> avant le premier rendu -->
@@ -191,62 +192,118 @@
 
             <div class="projects__grid">
 
-                <!-- Projet 1 : Ti Moun (plateforme garde d'enfants) -->
-                <article class="project-card">
-                    <h3 class="project-card__title">Ti Moun</h3>
-                    <p class="project-card__status" data-i18n="projects.timoun.status">En développement</p>
-                    <p class="project-card__desc" data-i18n="projects.timoun.desc">Plateforme de mise en relation entre parents et professionnels de la garde d'enfants : recherche, profils, réservation et messagerie, avec authentification sécurisée.</p>
-                    <ul class="project-card__tech" aria-label="Technologies">
-                        <li>Next.js</li>
-                        <li>TypeScript</li>
-                        <li>Tailwind CSS</li>
-                        <li>Supabase</li>
-                        <li>Vercel</li>
-                    </ul>
-                    <div class="project-card__links">
-                        <a href="https://ti-moun.fr/coming-soon" class="project-card__link" target="_blank" rel="noopener" data-i18n="projects.link_demo">Démo</a>
+                <!-- Projet 1 : Ti Moun -->
+                <article class="project-folder" data-project="timoun">
+                    <span class="folder" aria-hidden="true">
+                        <span class="folder__tab"></span>
+                        <span class="folder__back"></span>
+                        <span class="folder__paper folder__paper--a"></span>
+                        <span class="folder__paper folder__paper--b"></span>
+                        <span class="folder__paper folder__paper--c"></span>
+                        <span class="folder__front"></span>
+                    </span>
+                    <span class="project-folder__label">
+                        <h3 class="project-folder__title" id="proj-timoun-title">Ti Moun</h3>
+                        <span class="project-card__status" data-i18n="projects.timoun.status">En développement</span>
+                        <span class="project-folder__hint" aria-hidden="true" data-i18n="projects.view_details">Voir les détails</span>
+                    </span>
+                    <button class="project-folder__trigger" type="button" data-open-project="timoun" aria-haspopup="dialog" aria-labelledby="proj-timoun-title"></button>
+                    <div class="project-details" hidden>
+                        <p data-i18n="projects.timoun.details">Ti Moun met en relation parents et professionnels de la garde d'enfants : recherche, profils, réservation et messagerie, avec authentification sécurisée. Projet personnel, en cours de développement.</p>
+                        <ul class="project-card__tech" aria-label="Technologies">
+                            <li>Next.js</li>
+                            <li>TypeScript</li>
+                            <li>Tailwind CSS</li>
+                            <li>Supabase</li>
+                            <li>Vercel</li>
+                        </ul>
+                        <div class="project-details__links">
+                            <a href="https://ti-moun.fr/coming-soon" class="btn btn--ghost" target="_blank" rel="noopener" data-i18n="projects.link_demo">Démo</a>
+                        </div>
                     </div>
                 </article>
 
-                <!-- Projet 2 : Noread (suivi de lecture) -->
-                <article class="project-card">
-                    <h3 class="project-card__title">Noread</h3>
-                    <p class="project-card__status" data-i18n="projects.noread.status">Déployé</p>
-                    <p class="project-card__desc" data-i18n="projects.noread.desc">Application de suivi de lecture installable (PWA) : bibliothèque personnelle, progression et statistiques, synchronisées en temps réel.</p>
-                    <ul class="project-card__tech" aria-label="Technologies">
-                        <li>React</li>
-                        <li>Supabase</li>
-                        <li>PWA</li>
-                    </ul>
-                    <div class="project-card__links">
-                        <a href="https://noread.app" class="project-card__link" target="_blank" rel="noopener" data-i18n="projects.link_demo">Démo</a>
+                <!-- Projet 2 : Noread -->
+                <article class="project-folder" data-project="noread">
+                    <span class="folder" aria-hidden="true">
+                        <span class="folder__tab"></span>
+                        <span class="folder__back"></span>
+                        <span class="folder__paper folder__paper--a"></span>
+                        <span class="folder__paper folder__paper--b"></span>
+                        <span class="folder__paper folder__paper--c"></span>
+                        <span class="folder__front"></span>
+                    </span>
+                    <span class="project-folder__label">
+                        <h3 class="project-folder__title" id="proj-noread-title">Noread</h3>
+                        <span class="project-card__status" data-i18n="projects.noread.status">Déployé</span>
+                        <span class="project-folder__hint" aria-hidden="true" data-i18n="projects.view_details">Voir les détails</span>
+                    </span>
+                    <button class="project-folder__trigger" type="button" data-open-project="noread" aria-haspopup="dialog" aria-labelledby="proj-noread-title"></button>
+                    <div class="project-details" hidden>
+                        <p data-i18n="projects.noread.details">Application de suivi de lecture installable (PWA) : bibliothèque personnelle, progression et statistiques, synchronisées en temps réel. Déployée et en ligne.</p>
+                        <ul class="project-card__tech" aria-label="Technologies">
+                            <li>React</li>
+                            <li>Supabase</li>
+                            <li>PWA</li>
+                        </ul>
+                        <div class="project-details__links">
+                            <a href="https://noread.app" class="btn btn--ghost" target="_blank" rel="noopener" data-i18n="projects.link_demo">Démo</a>
+                        </div>
                     </div>
                 </article>
 
-                <!-- Projet 3 : Trivy (assistant valise) -->
-                <article class="project-card">
-                    <h3 class="project-card__title">Trivy</h3>
-                    <p class="project-card__status" data-i18n="projects.trivy.status">En développement</p>
-                    <p class="project-card__desc" data-i18n="projects.trivy.desc">Assistant de voyage qui aide à préparer sa valise : listes intelligentes selon la destination, la durée du séjour et la météo. Réalisé en équipe lors d'un hackathon pendant ma formation.</p>
-                    <ul class="project-card__tech" aria-label="Technologies">
-                        <li>Laravel</li>
-                    </ul>
-                    <div class="project-card__links">
-                        <a href="https://trivy-outi.onrender.com/" class="project-card__link" target="_blank" rel="noopener" data-i18n="projects.link_demo">Démo</a>
+                <!-- Projet 3 : Trivy -->
+                <article class="project-folder" data-project="trivy">
+                    <span class="folder" aria-hidden="true">
+                        <span class="folder__tab"></span>
+                        <span class="folder__back"></span>
+                        <span class="folder__paper folder__paper--a"></span>
+                        <span class="folder__paper folder__paper--b"></span>
+                        <span class="folder__paper folder__paper--c"></span>
+                        <span class="folder__front"></span>
+                    </span>
+                    <span class="project-folder__label">
+                        <h3 class="project-folder__title" id="proj-trivy-title">Trivy</h3>
+                        <span class="project-card__status" data-i18n="projects.trivy.status">En développement</span>
+                        <span class="project-folder__hint" aria-hidden="true" data-i18n="projects.view_details">Voir les détails</span>
+                    </span>
+                    <button class="project-folder__trigger" type="button" data-open-project="trivy" aria-haspopup="dialog" aria-labelledby="proj-trivy-title"></button>
+                    <div class="project-details" hidden>
+                        <p data-i18n="projects.trivy.details">Assistant de voyage qui aide à préparer sa valise : listes intelligentes selon la destination, la durée du séjour et la météo. Réalisé en équipe lors d'un hackathon pendant ma formation.</p>
+                        <ul class="project-card__tech" aria-label="Technologies">
+                            <li>Laravel</li>
+                        </ul>
+                        <div class="project-details__links">
+                            <a href="https://trivy-outi.onrender.com/" class="btn btn--ghost" target="_blank" rel="noopener" data-i18n="projects.link_demo">Démo</a>
+                        </div>
                     </div>
                 </article>
 
-                <!-- Projet 4 : site de l'association Les Éclaireurs (stage) -->
-                <article class="project-card">
-                    <h3 class="project-card__title">Les Éclaireurs</h3>
-                    <p class="project-card__status" data-i18n="projects.eclaireurs.status">En développement</p>
-                    <p class="project-card__desc" data-i18n="projects.eclaireurs.desc">Site web de l'association Les Éclaireurs, développé dans le cadre de mon stage. Pas encore déployé : démo à venir.</p>
-                    <ul class="project-card__tech" aria-label="Technologies">
-                        <li>Laravel</li>
-                        <li>PHP</li>
-                        <li>MySQL</li>
-                        <li>OVH</li>
-                    </ul>
+                <!-- Projet 4 : Les Éclaireurs (stage) -->
+                <article class="project-folder" data-project="eclaireurs">
+                    <span class="folder" aria-hidden="true">
+                        <span class="folder__tab"></span>
+                        <span class="folder__back"></span>
+                        <span class="folder__paper folder__paper--a"></span>
+                        <span class="folder__paper folder__paper--b"></span>
+                        <span class="folder__paper folder__paper--c"></span>
+                        <span class="folder__front"></span>
+                    </span>
+                    <span class="project-folder__label">
+                        <h3 class="project-folder__title" id="proj-eclaireurs-title">Les Éclaireurs</h3>
+                        <span class="project-card__status" data-i18n="projects.eclaireurs.status">En développement</span>
+                        <span class="project-folder__hint" aria-hidden="true" data-i18n="projects.view_details">Voir les détails</span>
+                    </span>
+                    <button class="project-folder__trigger" type="button" data-open-project="eclaireurs" aria-haspopup="dialog" aria-labelledby="proj-eclaireurs-title"></button>
+                    <div class="project-details" hidden>
+                        <p data-i18n="projects.eclaireurs.details">Site web de l'association Les Éclaireurs, développé dans le cadre de mon stage. Pas encore déployé : démo à venir.</p>
+                        <ul class="project-card__tech" aria-label="Technologies">
+                            <li>Laravel</li>
+                            <li>PHP</li>
+                            <li>MySQL</li>
+                            <li>OVH</li>
+                        </ul>
+                    </div>
                 </article>
 
             </div>
@@ -327,10 +384,29 @@
         <p>&copy; <span id="year"></span> Marie-Angélique Pied</p>
     </footer>
 
+    <!-- ============ POPUP PROJET ============ -->
+    <div class="modal" id="project-modal" hidden>
+        <div class="modal__backdrop" data-close-modal></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" tabindex="-1">
+            <button type="button" class="modal__close" data-close-modal aria-label="Fermer" data-i18n-aria="projects.close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <header class="modal__header">
+                <h3 class="modal__title" id="project-modal-title"></h3>
+                <span class="project-card__status modal__status"></span>
+            </header>
+            <div class="modal__body"></div>
+        </div>
+    </div>
+
+    <!-- Libellé traduit, lu par projects.js pour la galerie vide -->
+    <span id="gallery-soon-label" data-i18n="projects.gallery_soon" hidden>Captures à venir</span>
+
     <!-- Traductions chargées depuis lang/fr.json et lang/en.json -->
     <script src="js/theme.js" defer></script>
     <script src="js/language.js" defer></script>
     <script src="js/animations.js" defer></script>
+    <script src="js/projects.js" defer></script>
     <script src="js/app.js" defer></script>
 
 </body>
