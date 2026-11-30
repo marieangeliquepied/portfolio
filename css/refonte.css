@@ -258,98 +258,27 @@ h1, h2, h3, h4 {
 
 .badge {
     position: relative;
-    width: 230px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.badge__lanyard {
-    display: block;
-    width: 200px;
-    height: 132px;
-    margin: 0 auto -34px;
-    position: relative;
-    z-index: 1;
-}
-
-/* Couleur/épaisseur du cordon via CSS (les attributs SVG n'acceptent pas var()) */
-.badge__cord {
-    stroke: var(--primary);
-    stroke-width: 16;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-}
-
-.badge__card {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding: 1.4rem 1.1rem 1.1rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-    text-align: center;
-}
-
-.badge__clip {
-    position: absolute;
-    top: -20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 26px;
-    height: 30px;
-    background: linear-gradient(180deg, #d9d2dd, #9a93a3);
-    border-radius: 6px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-
-.badge__clip::after {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--surface);
-}
-
-.badge__photo {
-    width: 128px;
-    height: 128px;
+    width: clamp(240px, 32vw, 300px);
     margin-inline: auto;
-    border-radius: 14px;
+}
+
+.badge__holder {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 18px 28px rgba(42, 26, 36, 0.14));
+}
+
+/* Photo réelle placée dans la fenêtre transparente du porte-badge */
+.badge__photo {
+    position: absolute;
+    left: 4.4%;
+    top: 64.7%;
+    width: 29.9%;
+    height: 28.3%;
     object-fit: cover;
     object-position: top center;
-    border: 3px solid var(--surface-2);
-    box-shadow: 0 0 0 2px var(--primary-soft);
-}
-
-.badge__name {
-    margin-top: 0.8rem;
-    font-family: var(--title-font);
-    font-weight: 700;
-    font-size: 1.05rem;
-}
-
-.badge__role {
-    font-size: 0.82rem;
-    color: var(--text-light);
-}
-
-.badge__barcode {
-    height: 26px;
-    margin-top: 0.8rem;
-    border-radius: 4px;
-    background: repeating-linear-gradient(90deg,
-        var(--text) 0 2px, transparent 2px 4px,
-        var(--text) 4px 5px, transparent 5px 9px,
-        var(--text) 9px 12px, transparent 12px 14px);
-    opacity: 0.55;
+    border-radius: 5px;
 }
 
 /* ---------- Carte disponibilité ---------- */
