@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marie-Angélique Pied | Portfolio (refonte)</title>
+    <meta name="description" content="Refonte du portfolio de Marie-Angélique Pied, développeuse full stack.">
+    <meta name="robots" content="noindex">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/refonte.css">
+
+    <!-- Anti-flash : pose le thème avant le premier rendu -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+        })();
+    </script>
+
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR (pill arrondie) ============ -->
+    <header class="rnav">
+        <nav class="rnav__inner" aria-label="Navigation principale">
+            <a href="#hero" class="rnav__logo">MAP</a>
+            <ul class="rnav__links">
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#parcours">Parcours</a></li>
+                <li><a href="#procedure">Procédure</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="rnav__actions">
+                <a href="assets/cv/CV_DEV_Marie-Angélique%20Pied.pdf" class="btn btn--primary" download="CV-Marie-Angelique-Pied.pdf">Télécharger mon CV</a>
+                <button type="button" id="theme-toggle" class="btn-icon" aria-label="Changer de thème">
+                    <span aria-hidden="true">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ============ HERO ============ -->
+        <section id="hero" class="hero wrap">
+
+            <div class="hero__text">
+                <h1 class="hero__title">Marie-Angélique<br>Pied</h1>
+                <span class="hero__role">Développeuse Full Stack</span>
+                <p class="hero__desc">Je conçois des applications web complètes, du design de l'interface à la logique serveur — avec soin, clarté et des projets qui ont du sens.</p>
+                <div class="hero__actions">
+                    <a href="#projets" class="btn btn--primary">Mes projets</a>
+                    <a href="#contact" class="btn btn--ghost">Me contacter</a>
+                </div>
+            </div>
+
+            <div class="hero__aside">
+
+                <!-- Badge type lanyard avec la photo -->
+                <div class="badge">
+                    <svg class="badge__lanyard" viewBox="0 0 230 64" fill="none" aria-hidden="true">
+                        <path d="M25 3 L115 58" />
+                        <path d="M205 3 L115 58" />
+                    </svg>
+                    <div class="badge__card">
+                        <span class="badge__clip"></span>
+                        <img class="badge__photo" src="assets/img/avatar.png" width="128" height="128"
+                             alt="Portrait de Marie-Angélique Pied" onerror="this.style.display='none'">
+                        <p class="badge__name">Marie-Angélique Pied</p>
+                        <p class="badge__role">Développeuse Full Stack</p>
+                        <div class="badge__barcode" aria-hidden="true"></div>
+                    </div>
+                </div>
+
+                <!-- Carte disponibilité -->
+                <div class="avail">
+                    <span class="avail__status">
+                        <span class="avail__dot" aria-hidden="true"></span>
+                        Disponible
+                    </span>
+                    <p class="avail__text">J'accepte de nouveaux projets.</p>
+                    <div class="avail__row">
+                        <a href="assets/cv/CV_DEV_Marie-Angélique%20Pied.pdf" class="btn btn--primary" download="CV-Marie-Angelique-Pied.pdf">Télécharger mon CV</a>
+                        <a href="#apropos" class="avail__link">À propos de moi →</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <p class="soon">✦ Hero &amp; navbar — section 1. Les sections suivantes arrivent une à une. ✦</p>
+
+    </main>
+
+    <script src="js/theme.js" defer></script>
+
+</body>
+
+</html>
