@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marie-Angélique Pied | Portfolio (refonte)</title>
+    <meta name="description" content="Refonte du portfolio de Marie-Angélique Pied, développeuse full stack.">
+    <meta name="robots" content="noindex">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/refonte.css">
+
+    <!-- Anti-flash : pose le thème avant le premier rendu -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+        })();
+    </script>
+
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR (pill arrondie) ============ -->
+    <header class="rnav">
+        <nav class="rnav__inner" aria-label="Navigation principale">
+            <div class="rnav__group rnav__group--left">
+                <a href="#hero" class="rnav__logo">MAP</a>
+                <span class="rnav__sep" aria-hidden="true"></span>
+            </div>
+            <ul class="rnav__links">
+                <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+                <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+                <li><a href="#parcours" data-i18n="nav.parcours">Parcours</a></li>
+                <li><a href="#procedure" data-i18n="nav.procedure">Procédure</a></li>
+                <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+            <div class="rnav__group rnav__group--right">
+                <span class="rnav__sep" aria-hidden="true"></span>
+                <button type="button" id="lang-toggle" class="btn-icon" aria-label="Switch to English">
+                    <span data-lang-label>EN</span>
+                </button>
+                <button type="button" id="theme-toggle" class="btn-icon" aria-label="Changer de thème">
+                    <span aria-hidden="true">🌙</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ============ HERO ============ -->
+        <section id="hero" class="hero wrap">
+
+            <div class="hero__text">
+                <span class="hero__hi" data-i18n="hero.hi">Hi&nbsp;👋</span>
+                <h1 class="hero__title">Marie-Angélique<br>Pied</h1>
+                <span class="hero__role" data-i18n="hero.role">Développeuse Full Stack Web &amp; Mobile</span>
+                <p class="hero__desc" data-i18n="hero.desc">Je conçois des applications web et mobile complètes, de la réflexion jusqu'à la mise en production, avec soin, clarté et des projets qui ont du sens.</p>
+                <div class="hero__actions">
+                    <a href="#projets" class="btn btn--primary" data-i18n="hero.cta_projects">Mes projets</a>
+                    <a href="#contact" class="btn btn--ghost" data-i18n="hero.cta_contact">Me contacter</a>
+                </div>
+            </div>
+
+            <div class="hero__aside">
+
+                <!-- Badge d'événement designé, suspendu (le cordon vient d'en haut) -->
+                <div class="lanyard">
+                    <span class="lanyard__strap" aria-hidden="true"></span>
+                    <span class="lanyard__clip" aria-hidden="true"></span>
+                    <article class="idcard">
+                        <span class="idcard__slot" aria-hidden="true"></span>
+                        <header class="idcard__head">
+                            <span class="idcard__brand">MAP</span>
+                            <span class="idcard__tag" data-i18n="badge.tag">Portfolio</span>
+                        </header>
+                        <img class="idcard__photo" src="assets/img/avatar.png"
+                             alt="Portrait de Marie-Angélique Pied" onerror="this.style.display='none'">
+                        <div class="idcard__body">
+                            <p class="idcard__name">Marie-Angélique Pied</p>
+                            <p class="idcard__role" data-i18n="badge.role">Développeuse Full Stack</p>
+                            <p class="idcard__url">marieangeliquepied.dev</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Carte disponibilité -->
+                <div class="avail">
+                    <span class="avail__status">
+                        <span class="avail__dot" aria-hidden="true"></span>
+                        <span data-i18n="avail.status">Disponible</span>
+                    </span>
+                    <p class="avail__text" data-i18n="avail.text">J'accepte de nouveaux projets.</p>
+                    <a class="avail__cta" href="assets/cv/CV_DEV_Marie-Angélique%20Pied.pdf" download="CV-Marie-Angelique-Pied.pdf">
+                        <span class="avail__arrow" aria-hidden="true">→</span>
+                        <span data-i18n="avail.cv">Télécharger mon CV</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <p class="soon">✦ Hero &amp; navbar — section 1. Les sections suivantes arrivent une à une. ✦</p>
+
+    </main>
+
+    <script src="js/theme.js" defer></script>
+    <script src="js/refonte.js" defer></script>
+
+</body>
+
+</html>
