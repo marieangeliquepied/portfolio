@@ -478,6 +478,77 @@ h1, h2, h3, h4 {
     transform: translateX(3px);
 }
 
+/* ---------- Ce que je fais ---------- */
+
+.whatido {
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    letter-spacing: -0.01em;
+    margin-bottom: 2.2rem;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 4px;
+    margin-top: 0.7rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--badge-a), var(--badge-b));
+}
+
+.whatido__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.4rem;
+}
+
+.whatcard {
+    padding: 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.whatcard__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    color: var(--primary-strong);
+    background: var(--primary-soft);
+}
+
+.whatcard__icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.whatcard__title {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+}
+
+.whatcard__desc {
+    margin-top: 0.5rem;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--text-light);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .whatcard:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+    }
+}
+
 /* ---------- Bandeau « suite en construction » ---------- */
 
 .soon {

@@ -17,7 +17,7 @@
             "nav.procedure": "Procédure",
             "nav.services": "Services",
             "nav.contact": "Contact",
-            "hero.hi": "Hi 👋",
+            "hero.hi": "Bonjour, je suis 👋",
             "hero.role": "Développeuse Full Stack Web & Mobile",
             "hero.desc": "Je conçois des applications web et mobile complètes, de la réflexion jusqu'à la mise en production, avec soin, clarté et des projets qui ont du sens.",
             "hero.cta_projects": "Mes projets",
@@ -26,7 +26,16 @@
             "badge.tag": "Portfolio",
             "avail.status": "Disponible",
             "avail.text": "J'accepte de nouveaux projets.",
-            "avail.cv": "Télécharger mon CV"
+            "avail.cv": "Télécharger mon CV",
+            "what.title": "Ce que je fais",
+            "what.web.title": "Développement web",
+            "what.web.desc": "Je construis des sites web responsive et performants avec des stacks modernes.",
+            "what.mobile.title": "Développement mobile",
+            "what.mobile.desc": "Des applications mobile cross-platform, à l'interface soignée et aux performances fluides.",
+            "what.backend.title": "Développement back-end",
+            "what.backend.desc": "Des API RESTful, des bases de données et des serveurs évolutifs.",
+            "what.uiux.title": "UI / UX Design",
+            "what.uiux.desc": "Un design intuitif et soigné, avec des interfaces que les utilisateurs adorent."
         },
         en: {
             "nav.projects": "Projects",
@@ -35,7 +44,7 @@
             "nav.procedure": "Process",
             "nav.services": "Services",
             "nav.contact": "Contact",
-            "hero.hi": "Hi 👋",
+            "hero.hi": "Hi, I'm 👋",
             "hero.role": "Full Stack Web & Mobile Developer",
             "hero.desc": "I build complete web and mobile applications, from first idea to production — with care, clarity, and projects that mean something.",
             "hero.cta_projects": "My projects",
@@ -44,7 +53,16 @@
             "badge.tag": "Portfolio",
             "avail.status": "Available",
             "avail.text": "I'm taking on new projects.",
-            "avail.cv": "Download my CV"
+            "avail.cv": "Download my CV",
+            "what.title": "What I do",
+            "what.web.title": "Web Development",
+            "what.web.desc": "I build responsive, high-performance websites with modern stacks.",
+            "what.mobile.title": "Mobile Development",
+            "what.mobile.desc": "Cross-platform mobile apps with a clean UI and smooth performance.",
+            "what.backend.title": "Back-end Development",
+            "what.backend.desc": "RESTful APIs, databases and scalable servers.",
+            "what.uiux.title": "UI / UX Design",
+            "what.uiux.desc": "Intuitive, beautiful design with interfaces users love."
         }
     };
 
