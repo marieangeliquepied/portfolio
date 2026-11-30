@@ -37,16 +37,20 @@
     <header class="rnav">
         <nav class="rnav__inner" aria-label="Navigation principale">
             <a href="#hero" class="rnav__logo">MAP</a>
+            <span class="rnav__sep" aria-hidden="true"></span>
             <ul class="rnav__links">
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#parcours">Parcours</a></li>
-                <li><a href="#procedure">Procédure</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+                <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+                <li><a href="#parcours" data-i18n="nav.parcours">Parcours</a></li>
+                <li><a href="#procedure" data-i18n="nav.procedure">Procédure</a></li>
+                <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
+            <span class="rnav__sep" aria-hidden="true"></span>
             <div class="rnav__actions">
-                <a href="assets/cv/CV_DEV_Marie-Angélique%20Pied.pdf" class="btn btn--primary" download="CV-Marie-Angelique-Pied.pdf">Télécharger mon CV</a>
+                <button type="button" id="lang-toggle" class="btn-icon" aria-label="Switch to English">
+                    <span data-lang-label>EN</span>
+                </button>
                 <button type="button" id="theme-toggle" class="btn-icon" aria-label="Changer de thème">
                     <span aria-hidden="true">🌙</span>
                 </button>
@@ -60,12 +64,13 @@
         <section id="hero" class="hero wrap">
 
             <div class="hero__text">
+                <span class="hero__hi" data-i18n="hero.hi">Hi&nbsp;👋</span>
                 <h1 class="hero__title">Marie-Angélique<br>Pied</h1>
-                <span class="hero__role">Développeuse Full Stack</span>
-                <p class="hero__desc">Je conçois des applications web complètes, du design de l'interface à la logique serveur — avec soin, clarté et des projets qui ont du sens.</p>
+                <span class="hero__role" data-i18n="hero.role">Développeuse Full Stack Web &amp; Mobile</span>
+                <p class="hero__desc" data-i18n="hero.desc">Je conçois des applications web et mobile complètes, de la réflexion jusqu'à la mise en production, avec soin, clarté et des projets qui ont du sens.</p>
                 <div class="hero__actions">
-                    <a href="#projets" class="btn btn--primary">Mes projets</a>
-                    <a href="#contact" class="btn btn--ghost">Me contacter</a>
+                    <a href="#projets" class="btn btn--primary" data-i18n="hero.cta_projects">Mes projets</a>
+                    <a href="#contact" class="btn btn--ghost" data-i18n="hero.cta_contact">Me contacter</a>
                 </div>
             </div>
 
@@ -73,16 +78,15 @@
 
                 <!-- Badge type lanyard avec la photo -->
                 <div class="badge">
-                    <svg class="badge__lanyard" viewBox="0 0 230 64" fill="none" aria-hidden="true">
-                        <path d="M25 3 L115 58" />
-                        <path d="M205 3 L115 58" />
+                    <svg class="badge__lanyard" viewBox="0 0 230 124" fill="none" aria-hidden="true">
+                        <ellipse cx="115" cy="62" rx="42" ry="56" />
                     </svg>
                     <div class="badge__card">
                         <span class="badge__clip"></span>
                         <img class="badge__photo" src="assets/img/avatar.png" width="128" height="128"
                              alt="Portrait de Marie-Angélique Pied" onerror="this.style.display='none'">
                         <p class="badge__name">Marie-Angélique Pied</p>
-                        <p class="badge__role">Développeuse Full Stack</p>
+                        <p class="badge__role" data-i18n="badge.role">Développeuse Full Stack</p>
                         <div class="badge__barcode" aria-hidden="true"></div>
                     </div>
                 </div>
@@ -91,13 +95,13 @@
                 <div class="avail">
                     <span class="avail__status">
                         <span class="avail__dot" aria-hidden="true"></span>
-                        Disponible
+                        <span data-i18n="avail.status">Disponible</span>
                     </span>
-                    <p class="avail__text">J'accepte de nouveaux projets.</p>
-                    <div class="avail__row">
-                        <a href="assets/cv/CV_DEV_Marie-Angélique%20Pied.pdf" class="btn btn--primary" download="CV-Marie-Angelique-Pied.pdf">Télécharger mon CV</a>
-                        <a href="#apropos" class="avail__link">À propos de moi →</a>
-                    </div>
+                    <p class="avail__text" data-i18n="avail.text">J'accepte de nouveaux projets.</p>
+                    <a class="avail__cta" href="assets/cv/CV_DEV_Marie-Angélique%20Pied.pdf" download="CV-Marie-Angelique-Pied.pdf">
+                        <span class="avail__arrow" aria-hidden="true">→</span>
+                        <span data-i18n="avail.about">À propos de moi (CV)</span>
+                    </a>
                 </div>
 
             </div>
@@ -109,6 +113,7 @@
     </main>
 
     <script src="js/theme.js" defer></script>
+    <script src="js/refonte.js" defer></script>
 
 </body>
 

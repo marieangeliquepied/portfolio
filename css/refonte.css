@@ -96,10 +96,17 @@ h1, h2, h3, h4 {
     color: var(--primary-strong);
 }
 
+.rnav__sep {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+    flex: 0 0 auto;
+}
+
 .rnav__links {
     display: flex;
     gap: 1.4rem;
-    margin-inline: auto;
+    margin-right: auto;
 }
 
 .rnav__links a {
@@ -174,6 +181,13 @@ h1, h2, h3, h4 {
     transform: translateY(-2px);
 }
 
+#lang-toggle {
+    font-family: var(--title-font);
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--text);
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -182,6 +196,15 @@ h1, h2, h3, h4 {
     gap: 3rem;
     align-items: center;
     padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.hero__hi {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    font-family: var(--title-font);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--primary-strong);
 }
 
 .hero__title {
@@ -232,21 +255,24 @@ h1, h2, h3, h4 {
 }
 
 .badge__lanyard {
-    width: 100%;
-    height: 64px;
-    margin-bottom: -18px;
+    display: block;
+    width: 116px;
+    height: 84px;
+    margin: 0 auto -30px;
+    position: relative;
     z-index: 1;
 }
 
 /* Couleur/épaisseur du cordon via CSS (les attributs SVG n'acceptent pas var()) */
-.badge__lanyard path {
+.badge__lanyard ellipse {
     stroke: var(--primary);
-    stroke-width: 13;
-    stroke-linecap: round;
+    stroke-width: 12;
+    fill: none;
 }
 
 .badge__card {
     position: relative;
+    z-index: 2;
     width: 100%;
     padding: 1.4rem 1.1rem 1.1rem;
     background: var(--surface);
@@ -337,22 +363,32 @@ h1, h2, h3, h4 {
     color: var(--text-light);
 }
 
-.avail__row {
-    display: flex;
-    flex-wrap: wrap;
+.avail__cta {
+    display: inline-flex;
     align-items: center;
     gap: 0.7rem;
     margin-top: 1rem;
-}
-
-.avail__link {
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: 0.95rem;
     color: var(--primary-strong);
 }
 
-.avail__link:hover {
-    text-decoration: underline;
+.avail__arrow {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    color: #fff;
+    background: var(--primary-dark);
+    box-shadow: 0 6px 16px var(--primary-soft);
+    transition: transform var(--transition), background var(--transition);
+}
+
+.avail__cta:hover .avail__arrow {
+    background: var(--primary-darker);
+    transform: translateX(3px);
 }
 
 /* ---------- Bandeau « suite en construction » ---------- */
