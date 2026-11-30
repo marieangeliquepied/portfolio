@@ -11,6 +11,10 @@
     --primary-darker: #9D174D;   /* survol bouton */
     --primary-soft: rgba(236, 72, 153, 0.12);
 
+    /* Dégradé chaud du badge (corail -> framboise chaude) */
+    --badge-a: #E27A66;
+    --badge-b: #AE3A5C;
+
     --bg: #FFF9FC;
     --surface: #FFFFFF;
     --surface-2: #FDF2F8;
@@ -260,8 +264,21 @@ h1, h2, h3, h4 {
     left: 10px;
     z-index: 2;
     width: 212px;
-    transform: rotate(-4deg);
-    transform-origin: top center;
+    transform: rotate(-2.5deg);
+    /* pivot proche du sommet du cordon (point d'accroche) */
+    transform-origin: 50% -106px;
+    animation: badge-swing 2.8s cubic-bezier(0.25, 0.1, 0.25, 1) 0.25s both;
+}
+
+/* Balancement : comme lâché d'en haut, puis stabilisation (pendule amorti) */
+@keyframes badge-swing {
+    0%   { transform: rotate(16deg); }
+    18%  { transform: rotate(-11deg); }
+    36%  { transform: rotate(7deg); }
+    54%  { transform: rotate(-4.5deg); }
+    70%  { transform: rotate(2deg); }
+    85%  { transform: rotate(-3.4deg); }
+    100% { transform: rotate(-2.5deg); }
 }
 
 /* Cordon : sangle qui descend du haut (fondu au sommet, « sort du cadre ») */
@@ -272,7 +289,7 @@ h1, h2, h3, h4 {
     transform: translateX(-50%);
     width: 30px;
     height: 130px;
-    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    background: linear-gradient(180deg, var(--badge-a), var(--badge-b));
     border-radius: 5px 5px 0 0;
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
     mask-image: linear-gradient(180deg, transparent, #000 40%);
@@ -367,7 +384,10 @@ h1, h2, h3, h4 {
     padding: 58px 14px 16px;
     text-align: center;
     color: #fff;
-    background: linear-gradient(165deg, var(--primary), var(--primary-dark));
+    /* Corail chaud en haut + léger voile chaud en bas (lisibilité du texte) */
+    background:
+        linear-gradient(180deg, rgba(60, 12, 28, 0) 26%, rgba(60, 12, 28, 0.40) 100%),
+        linear-gradient(158deg, var(--badge-a), var(--badge-b));
 }
 
 .idcard__name {
@@ -511,4 +531,5 @@ h1, h2, h3, h4 {
 
 @media (prefers-reduced-motion: reduce) {
     * { transition-duration: 0.01ms !important; }
+    .lanyard { animation: none !important; }
 }
