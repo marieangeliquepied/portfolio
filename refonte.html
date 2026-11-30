@@ -78,11 +78,24 @@
 
             <div class="hero__aside">
 
-                <!-- Badge sur cordon (image réelle + photo dans la fenêtre) -->
-                <div class="badge">
-                    <img class="badge__holder" src="assets/img/lanyard-badge.png" alt="" aria-hidden="true">
-                    <img class="badge__photo" src="assets/img/avatar.png"
-                         alt="Portrait de Marie-Angélique Pied" onerror="this.style.display='none'">
+                <!-- Badge d'événement designé, suspendu (le cordon vient d'en haut) -->
+                <div class="lanyard">
+                    <span class="lanyard__strap" aria-hidden="true"></span>
+                    <span class="lanyard__clip" aria-hidden="true"></span>
+                    <article class="idcard">
+                        <span class="idcard__slot" aria-hidden="true"></span>
+                        <header class="idcard__head">
+                            <span class="idcard__brand">MAP</span>
+                            <span class="idcard__tag" data-i18n="badge.tag">Portfolio</span>
+                        </header>
+                        <img class="idcard__photo" src="assets/img/avatar.png"
+                             alt="Portrait de Marie-Angélique Pied" onerror="this.style.display='none'">
+                        <div class="idcard__body">
+                            <p class="idcard__name">Marie-Angélique Pied</p>
+                            <p class="idcard__role" data-i18n="badge.role">Développeuse Full Stack</p>
+                            <p class="idcard__url">marieangeliquepied.dev</p>
+                        </div>
+                    </article>
                 </div>
 
                 <!-- Carte disponibilité -->

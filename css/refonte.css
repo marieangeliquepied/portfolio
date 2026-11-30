@@ -249,47 +249,156 @@ h1, h2, h3, h4 {
 /* Colonne droite : badge + carte dispo superposés */
 .hero__aside {
     position: relative;
-    min-height: 560px;
+    min-height: 500px;
 }
 
-/* ---------- Badge lanyard avec photo ---------- */
+/* ---------- Badge d'événement suspendu ---------- */
 
-.badge {
+.lanyard {
     position: absolute;
-    top: -10px;
-    right: 0;
-    width: clamp(320px, 34vw, 400px);
+    top: -14px;
+    left: 10px;
+    z-index: 2;
+    width: 212px;
+    transform: rotate(-4deg);
+    transform-origin: top center;
+}
+
+/* Cordon : sangle qui descend du haut (fondu au sommet, « sort du cadre ») */
+.lanyard__strap {
+    position: absolute;
+    top: -118px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 130px;
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    border-radius: 5px 5px 0 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
+    mask-image: linear-gradient(180deg, transparent, #000 40%);
+    z-index: 1;
+}
+
+/* Pince métal reliant la sangle à la carte */
+.lanyard__clip {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 24px;
+    background: linear-gradient(180deg, #d9d2dd, #8f8898);
+    border-radius: 5px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    z-index: 3;
+}
+
+.lanyard__clip::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: #6f6878;
+}
+
+.idcard {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 46px rgba(42, 26, 36, 0.20);
+}
+
+.idcard__slot {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 7px;
+    background: rgba(42, 26, 36, 0.18);
+    border-radius: 4px;
+    z-index: 3;
+}
+
+.idcard__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 16px 0;
+}
+
+.idcard__brand {
+    font-family: var(--title-font);
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--primary-strong);
+}
+
+.idcard__tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+}
+
+.idcard__photo {
+    display: block;
+    width: 92px;
+    height: 92px;
+    margin: 14px auto -46px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    border: 4px solid var(--surface);
+    position: relative;
     z-index: 2;
 }
 
-.badge__holder {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 18px 28px rgba(42, 26, 36, 0.14));
+.idcard__body {
+    padding: 58px 14px 16px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(165deg, var(--primary), var(--primary-dark));
 }
 
-/* Photo réelle placée dans la fenêtre transparente du porte-badge */
-.badge__photo {
-    position: absolute;
-    left: 4.4%;
-    top: 64.7%;
-    width: 29.9%;
-    height: 28.3%;
-    object-fit: cover;
-    object-position: top center;
-    border-radius: 5px;
+.idcard__name {
+    font-family: var(--title-font);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+
+.idcard__role {
+    margin-top: 2px;
+    font-size: 0.85rem;
+    opacity: 0.92;
+}
+
+.idcard__url {
+    margin-top: 10px;
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
 }
 
 /* ---------- Carte disponibilité ---------- */
 
 .avail {
     position: absolute;
-    left: -24px;
-    bottom: -6px;
+    right: 0;
+    bottom: 24px;
     z-index: 3;
-    width: min(288px, 80%);
-    padding: 1.15rem 1.25rem;
+    width: min(250px, 62%);
+    padding: 1.1rem 1.2rem;
     /* Carte translucide (effet verre), devant le bas du badge */
     background: color-mix(in srgb, var(--surface) 72%, transparent);
     backdrop-filter: blur(12px);
@@ -385,12 +494,12 @@ h1, h2, h3, h4 {
         gap: 1.6rem;
     }
 
-    .badge {
+    .lanyard {
         position: relative;
         top: auto;
-        right: auto;
-        width: clamp(260px, 72vw, 340px);
-        margin-inline: auto;
+        left: auto;
+        margin: 90px auto 0;
+        transform: none;
     }
 
     .avail {

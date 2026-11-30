@@ -23,6 +23,7 @@
             "hero.cta_projects": "Mes projets",
             "hero.cta_contact": "Me contacter",
             "badge.role": "Développeuse Full Stack",
+            "badge.tag": "Portfolio",
             "avail.status": "Disponible",
             "avail.text": "J'accepte de nouveaux projets.",
             "avail.cv": "Télécharger mon CV"
@@ -40,6 +41,7 @@
             "hero.cta_projects": "My projects",
             "hero.cta_contact": "Contact me",
             "badge.role": "Full Stack Developer",
+            "badge.tag": "Portfolio",
             "avail.status": "Available",
             "avail.text": "I'm taking on new projects.",
             "avail.cv": "Download my CV"
