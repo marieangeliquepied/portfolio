@@ -25,7 +25,7 @@
             "badge.role": "Développeuse Full Stack",
             "avail.status": "Disponible",
             "avail.text": "J'accepte de nouveaux projets.",
-            "avail.about": "À propos de moi (CV)"
+            "avail.cv": "Télécharger mon CV"
         },
         en: {
             "nav.projects": "Projects",
@@ -42,7 +42,7 @@
             "badge.role": "Full Stack Developer",
             "avail.status": "Available",
             "avail.text": "I'm taking on new projects.",
-            "avail.about": "About me (CV)"
+            "avail.cv": "Download my CV"
         }
     };
 

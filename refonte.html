@@ -36,8 +36,10 @@
     <!-- ============ NAVBAR (pill arrondie) ============ -->
     <header class="rnav">
         <nav class="rnav__inner" aria-label="Navigation principale">
-            <a href="#hero" class="rnav__logo">MAP</a>
-            <span class="rnav__sep" aria-hidden="true"></span>
+            <div class="rnav__group rnav__group--left">
+                <a href="#hero" class="rnav__logo">MAP</a>
+                <span class="rnav__sep" aria-hidden="true"></span>
+            </div>
             <ul class="rnav__links">
                 <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
                 <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
@@ -46,8 +48,8 @@
                 <li><a href="#services" data-i18n="nav.services">Services</a></li>
                 <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <span class="rnav__sep" aria-hidden="true"></span>
-            <div class="rnav__actions">
+            <div class="rnav__group rnav__group--right">
+                <span class="rnav__sep" aria-hidden="true"></span>
                 <button type="button" id="lang-toggle" class="btn-icon" aria-label="Switch to English">
                     <span data-lang-label>EN</span>
                 </button>
@@ -76,10 +78,12 @@
 
             <div class="hero__aside">
 
-                <!-- Badge type lanyard avec la photo -->
+                <!-- Badge type lanyard avec la photo (cordon autour du cou) -->
                 <div class="badge">
-                    <svg class="badge__lanyard" viewBox="0 0 230 124" fill="none" aria-hidden="true">
-                        <ellipse cx="115" cy="62" rx="42" ry="56" />
+                    <svg class="badge__lanyard" viewBox="0 0 260 172" fill="none" aria-hidden="true">
+                        <path class="badge__cord" d="M58 44 Q130 -2 202 44" />
+                        <path class="badge__cord" d="M66 48 L124 150" />
+                        <path class="badge__cord" d="M194 48 L136 150" />
                     </svg>
                     <div class="badge__card">
                         <span class="badge__clip"></span>
@@ -100,7 +104,7 @@
                     <p class="avail__text" data-i18n="avail.text">J'accepte de nouveaux projets.</p>
                     <a class="avail__cta" href="assets/cv/CV_DEV_Marie-Angélique%20Pied.pdf" download="CV-Marie-Angelique-Pied.pdf">
                         <span class="avail__arrow" aria-hidden="true">→</span>
-                        <span data-i18n="avail.about">À propos de moi (CV)</span>
+                        <span data-i18n="avail.cv">Télécharger mon CV</span>
                     </a>
                 </div>
 
