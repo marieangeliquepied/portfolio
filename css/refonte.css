@@ -1904,3 +1904,23 @@ body.modal-open { overflow: hidden; }
     border-radius: 50%;
     background: var(--primary-dark);
 }
+
+/* ---- Popup projet : texte aéré (blocs bien séparés, interligne confortable) ---- */
+.modal__body .pd {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.modal__body .pd-block h4 {
+    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+}
+
+.modal__body .pd-block p {
+    line-height: 1.7;
+}
+
+.modal__body .pd-gallery { margin-bottom: 0.25rem; }
+.modal__body .pd-links { margin-top: 0.25rem; }
+.pd-next { gap: 0.55rem; }
+.pd-next li { line-height: 1.55; }
