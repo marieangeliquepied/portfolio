@@ -1,0 +1,276 @@
+/* ============================================================
+   CARTE DE VISITE NUMÉRIQUE — mobile d'abord
+   Palette « rose raffiné » (identique au portfolio)
+   ============================================================ */
+
+:root {
+    --primary-strong: #BE185D;   /* rose accessible (texte/UI) */
+    --primary-dark: #BE185D;     /* fond bouton (blanc 6:1) */
+    --primary-darker: #9D174D;
+    --badge-a: #E27A66;          /* dégradé chaud du badge */
+    --badge-b: #AE3A5C;
+
+    --bg: #FFF9FC;
+    --surface: #FFFFFF;
+    --surface-2: #FDF2F8;
+    --text: #2A1A24;
+    --text-light: #5E4653;
+    --border: rgba(42, 26, 36, 0.10);
+    --shadow: 0 14px 40px rgba(42, 26, 36, 0.08);
+
+    --title-font: "Manrope", sans-serif;
+    --body-font: "Inter", sans-serif;
+    --radius: 22px;
+    --transition: 0.25s ease;
+}
+
+[data-theme="dark"] {
+    --primary-strong: #F472B6;
+    --bg: #140F14;
+    --surface: #1F1823;
+    --surface-2: #261C28;
+    --text: #F6EEF3;
+    --text-light: #B6A6B0;
+    --border: rgba(246, 238, 243, 0.12);
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    min-height: 100vh;
+    padding: clamp(0rem, 4vw, 2rem) 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    line-height: 1.5;
+}
+
+/* ---------- La carte ---------- */
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    padding-bottom: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card__banner {
+    height: 120px;
+    background: linear-gradient(158deg, var(--badge-a), var(--badge-b));
+}
+
+.card__lang {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 0.75rem;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.card__lang:focus-visible,
+.action:focus-visible {
+    outline: 3px solid var(--primary-strong);
+    outline-offset: 2px;
+}
+
+/* ---------- Identité ---------- */
+
+.card__id {
+    padding: 0 1.5rem;
+    margin-top: -56px;           /* l'avatar chevauche le bandeau */
+    text-align: center;
+}
+
+.card__avatar {
+    width: 112px;
+    height: 112px;
+    margin-inline: auto;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--surface);
+    background: var(--surface-2);
+    box-shadow: 0 8px 22px rgba(42, 26, 36, 0.18);
+}
+
+.card__name {
+    margin-top: 0.85rem;
+    font-family: var(--title-font);
+    font-size: clamp(1.45rem, 6vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.card__role {
+    margin-top: 0.3rem;
+    font-family: var(--title-font);
+    font-weight: 600;
+    color: var(--primary-strong);
+}
+
+.card__avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-light);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.card__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22C55E;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+}
+
+/* ---------- Boutons d'action (grandes cibles tactiles) ---------- */
+
+.card__actions {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1.5rem 1.25rem 0;
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    min-height: 64px;
+    padding: 0.7rem 1rem;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: transform var(--transition), border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.action:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-strong);
+    box-shadow: 0 10px 22px rgba(190, 24, 93, 0.12);
+}
+
+.action__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--primary-strong);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.action__icon svg { width: 22px; height: 22px; }
+
+.action__text { display: flex; flex-direction: column; min-width: 0; }
+
+.action__label {
+    font-family: var(--title-font);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.action__sub {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    overflow-wrap: anywhere;
+}
+
+/* Action principale : enregistrer le contact */
+.action--primary {
+    color: #fff;
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.action--primary:hover {
+    background: var(--primary-darker);
+    border-color: var(--primary-darker);
+}
+
+.action--primary .action__icon {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.action--primary .action__sub { color: rgba(255, 255, 255, 0.92); }
+
+/* ---------- QR code ---------- */
+
+.card__qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.75rem 1.25rem 0;
+    padding: 1.4rem 1.25rem;
+    text-align: center;
+    background: var(--surface-2);
+    border: 1px dashed color-mix(in srgb, var(--primary-strong) 40%, var(--border));
+    border-radius: 18px;
+}
+
+/* fond blanc obligatoire : un QR doit rester sombre sur clair, même en thème sombre */
+.card__qr-img {
+    width: 168px;
+    height: 168px;
+    padding: 8px;
+    background: #FFFFFF;
+    border-radius: 14px;
+}
+
+.card__qr-title {
+    font-family: var(--title-font);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.card__qr-text {
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--text-light);
+}
+
+.card__foot {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-light);
+}
+
+/* ---------- Petits écrans : la carte prend tout l'écran ---------- */
+
+@media (max-width: 480px) {
+    body { padding: 0; }
+    .card { border-radius: 0; border-inline: 0; box-shadow: none; min-height: 100vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .action { transition: none; }
+    .action:hover { transform: none; }
+}

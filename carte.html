@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marie-Angélique Pied | Carte de visite</title>
+    <meta name="description" content="Carte de visite numérique de Marie-Angélique Pied, développeuse full stack : contact, CV, portfolio et LinkedIn.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#FFF9FC">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/carte.css">
+
+    <!-- Anti-flash : thème (même clé que le portfolio) -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+            } catch (e) {}
+        })();
+    </script>
+
+</head>
+
+<body>
+
+    <main class="card">
+
+        <!-- Bandeau + langue -->
+        <div class="card__banner" aria-hidden="true"></div>
+        <button type="button" id="lang-toggle" class="card__lang" aria-label="Switch to English">
+            <span data-lang-label>EN</span>
+        </button>
+
+        <!-- Identité -->
+        <header class="card__id">
+            <img class="card__avatar" src="assets/img/avatar.png" width="112" height="112"
+                 alt="Portrait de Marie-Angélique Pied" onerror="this.style.display='none'">
+            <h1 class="card__name">Marie-Angélique Pied</h1>
+            <p class="card__role" data-i18n="role">Développeuse Full Stack Web &amp; Mobile</p>
+            <p class="card__avail">
+                <span class="card__dot" aria-hidden="true"></span>
+                <span data-i18n="avail">Disponible pour de nouveaux projets</span>
+            </p>
+        </header>
+
+        <!-- Actions -->
+        <nav class="card__actions" aria-label="Coordonnées et liens">
+
+            <a class="action action--primary" href="assets/contact/marie-angelique-pied.vcf" download="Marie-Angelique-Pied.vcf">
+                <span class="action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+                </span>
+                <span class="action__text">
+                    <span class="action__label" data-i18n="save">Enregistrer mon contact</span>
+                    <span class="action__sub" data-i18n="save.sub">Ajouter à mes contacts</span>
+                </span>
+            </a>
+
+            <a class="action" href="mailto:mapied.freelance@gmail.com">
+                <span class="action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <span class="action__text">
+                    <span class="action__label" data-i18n="email">M'écrire un email</span>
+                    <span class="action__sub">mapied.freelance@gmail.com</span>
+                </span>
+            </a>
+
+            <a class="action" href="assets/cv/CV_DEV_Marie-Ang%C3%A9lique%20Pied.pdf" download="CV-Marie-Angelique-Pied.pdf">
+                <span class="action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6m0 0-2.5-2.5M12 17l2.5-2.5"/></svg>
+                </span>
+                <span class="action__text">
+                    <span class="action__label" data-i18n="cv">Télécharger mon CV</span>
+                    <span class="action__sub" data-i18n="cv.sub">Format PDF</span>
+                </span>
+            </a>
+
+            <a class="action" href="https://marieangeliquepied.dev" target="_blank" rel="noopener">
+                <span class="action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                </span>
+                <span class="action__text">
+                    <span class="action__label" data-i18n="portfolio">Voir mon portfolio</span>
+                    <span class="action__sub">marieangeliquepied.dev</span>
+                </span>
+            </a>
+
+            <a class="action" href="https://www.linkedin.com/in/marieangeliquepied" target="_blank" rel="noopener">
+                <span class="action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                </span>
+                <span class="action__text">
+                    <span class="action__label">LinkedIn</span>
+                    <span class="action__sub" data-i18n="linkedin.sub">Me retrouver sur LinkedIn</span>
+                </span>
+            </a>
+
+            <a class="action" href="https://github.com/marieangeliquepied" target="_blank" rel="noopener">
+                <span class="action__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                </span>
+                <span class="action__text">
+                    <span class="action__label">GitHub</span>
+                    <span class="action__sub" data-i18n="github.sub">Mes projets en code</span>
+                </span>
+            </a>
+
+        </nav>
+
+        <!-- QR code à faire scanner -->
+        <section class="card__qr" aria-labelledby="qr-title">
+            <img class="card__qr-img" src="assets/img/qr-carte.svg" width="168" height="168"
+                 alt="QR code vers cette carte de visite : marieangeliquepied.dev/carte.html">
+            <div>
+                <h2 class="card__qr-title" id="qr-title" data-i18n="qr.title">Partagez ma carte</h2>
+                <p class="card__qr-text" data-i18n="qr.text">Scannez ce QR code avec l'appareil photo de votre téléphone pour retrouver mes coordonnées, mon CV et mon portfolio.</p>
+            </div>
+        </section>
+
+        <p class="card__foot">&copy; 2026 Marie-Angélique Pied</p>
+
+    </main>
+
+    <script src="js/carte.js" defer></script>
+
+</body>
+
+</html>
