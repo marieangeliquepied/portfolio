@@ -195,4 +195,20 @@
             el.addEventListener("click", close);
         });
     })();
+    /* ---------- 4. Services : animation des dossiers sur écran tactile ---------- */
+    (function () {
+        const cards = Array.from(document.querySelectorAll(".srvcard"));
+        if (!cards.length) return;
+        // Sur ordinateur, le survol suffit ; ici on ne traite que le tactile.
+        const touch = window.matchMedia && window.matchMedia("(hover: none)").matches;
+        if (!touch || reduceMotion || !("IntersectionObserver" in window)) return;
+
+        const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                e.target.classList.toggle("is-peek", e.isIntersecting);
+            });
+        }, { threshold: 0.7 });
+
+        cards.forEach(function (c) { io.observe(c); });
+    })();
 })();

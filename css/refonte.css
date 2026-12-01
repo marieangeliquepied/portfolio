@@ -927,7 +927,7 @@ h1, h2, h3, h4 {
     color: var(--text);
 }
 
-/* Le dossier décoratif (identique à css/projects.css) */
+/* Le dossier décoratif */
 .folder {
     position: relative;
     display: block;
@@ -1054,6 +1054,8 @@ h1, h2, h3, h4 {
     transition: transform var(--transition), border-color var(--transition),
         background var(--transition), color var(--transition);
 }
+
+.pfolder__arrow svg { width: 16px; height: 16px; display: block; }
 
 .pfolder__arrow:hover,
 .pfolder__arrow:focus-visible {
@@ -1709,4 +1711,20 @@ body.modal-open { overflow: hidden; }
         padding-left: 0;
         padding-top: 1.75rem;
     }
+}
+
+/* Apps mobiles : une seule capture (mobile), centrée */
+.pd-gallery.pd-gallery--single {
+    grid-template-columns: minmax(0, 180px);
+    justify-content: center;
+}
+
+/* Services sur écran tactile : les papiers sortent quand la carte est visible
+   (pas de survol sur téléphone) */
+@media (prefers-reduced-motion: no-preference) {
+    .srvcard.is-peek .folder { transform: translateY(-6px); }
+    .srvcard.is-peek .folder__paper--a { transform: translateY(-18px) rotate(-8deg); }
+    .srvcard.is-peek .folder__paper--b { transform: translateY(-30px); }
+    .srvcard.is-peek .folder__paper--c { transform: translateY(-18px) rotate(8deg); }
+    .srvcard.is-peek .folder__front { transform: translateY(3px); }
 }
