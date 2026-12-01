@@ -54,26 +54,63 @@
             });
         });
 
-        // Ouvrir le dossier correspondant lors d'un clic sur un lien ancre (#projets, #competences, etc.)
-        function openByHash(hash) {
-            if (!hash || hash.length < 2) return;
-            const target = document.getElementById(hash.slice(1));
-            if (target && target.matches(".stack[data-stack]")) {
-                openStack(target);
+        /* Navigation par ancres (navbar, footer, boutons du hero).
+           Problème corrigé : le navigateur démarrait son défilement vers la section
+           pendant que le dossier précédent se refermait en s'animant. La cible bougeait
+           en route, d'où des arrivées trop hautes ou trop basses.
+           Ici : les autres dossiers se ferment instantanément (sans animation), puis on
+           calcule la position réelle de la cible et on défile une seule fois. */
+
+        function closeInstantly(stack) {
+            const panel = panelOf(stack);
+            panel.style.transition = "none";
+            setOpen(stack, false);
+            void panel.offsetHeight;          // force le recalcul de la mise en page
+            panel.style.transition = "";
+        }
+
+        function navOffset() {
+            const nav = document.querySelector(".rnav");
+            return (nav ? nav.getBoundingClientRect().bottom : 78) + 16;
+        }
+
+        function goTo(hash, smooth) {
+            if (!hash || hash.length < 2) return false;
+            const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+            if (!target) return false;
+
+            if (target.matches(".stack[data-stack]")) {
+                stacks.forEach(function (s) { if (s !== target && s.classList.contains("is-open")) closeInstantly(s); });
+                setOpen(target, true);        // celui-ci s'ouvre avec l'animation, sous l'onglet : la position de l'onglet ne bouge pas
             }
+
+            const top = target.getBoundingClientRect().top + window.scrollY - navOffset();
+            window.scrollTo({
+                top: Math.max(0, Math.round(top)),
+                behavior: smooth && !reduceMotion ? "smooth" : "instant"
+            });
+            return true;
         }
 
         document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-            link.addEventListener("click", function () {
-                openByHash(link.getAttribute("href"));
+            link.addEventListener("click", function (e) {
+                const hash = link.getAttribute("href");
+                if (!hash || hash === "#") return;
+                if (!document.getElementById(decodeURIComponent(hash.slice(1)))) return;
+                e.preventDefault();
+                goTo(hash, true);
+                if (window.location.hash !== hash) history.pushState(null, "", hash);
             });
         });
 
-        window.addEventListener("hashchange", function () {
-            openByHash(window.location.hash);
-        });
+        // Boutons précédent / suivant du navigateur
+        window.addEventListener("hashchange", function () { goTo(window.location.hash, true); });
 
-        if (window.location.hash) openByHash(window.location.hash);
+        // Arrivée directe sur une URL avec ancre (ex. /#procedure) : on replace après le chargement complet
+        if (window.location.hash) {
+            goTo(window.location.hash, false);
+            window.addEventListener("load", function () { goTo(window.location.hash, false); });
+        }
     })();
 
     /* ---------- 2. Filtres projets ---------- */
