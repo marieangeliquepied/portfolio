@@ -1842,3 +1842,40 @@ body.modal-open { overflow: hidden; }
 }
 
 .pd-gallery--single .pd-shot__img { height: clamp(230px, 64vw, 320px); }
+
+/* ---- Processus de développement : étapes numérotées dans le popup ---- */
+.pd-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: pdstep;
+}
+
+.pd-steps li {
+    counter-increment: pdstep;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.pd-steps li::before {
+    content: counter(pdstep);
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary-dark);
+    border-radius: 50%;
+}
