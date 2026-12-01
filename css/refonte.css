@@ -1728,3 +1728,117 @@ body.modal-open { overflow: hidden; }
     .srvcard.is-peek .folder__paper--c { transform: translateY(-18px) rotate(8deg); }
     .srvcard.is-peek .folder__front { transform: translateY(3px); }
 }
+
+/* ============================================================
+   PROJETS — capture mobile + fiche au survol, galerie du popup
+   ============================================================ */
+
+/* Place au-dessus des dossiers pour que la capture puisse sortir sans être coupée */
+.pgrid { padding-top: 1.25rem; }
+.pfolder__open { padding-top: 1.5rem; }
+
+/* ---- La fiche (papier de devant) ---- */
+.folder__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 9px;
+    overflow: hidden;
+    color: #2A1A24;               /* le papier reste clair, même en thème sombre */
+}
+
+.folder__sheet::before,
+.folder__sheet::after { display: none; }   /* pas de faux traits : vrai contenu */
+
+.folder__sheet-name {
+    font-family: var(--title-font);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.folder__sheet-type {
+    align-self: flex-start;
+    padding: 1px 6px;
+    font-size: 0.58rem;
+    font-weight: 600;
+    color: #BE185D;
+    background: #FDF2F8;
+    border-radius: 999px;
+}
+
+.folder__sheet i {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(17, 24, 39, 0.10);
+}
+
+.folder__sheet i + i { width: 60%; }
+
+/* ---- La capture mobile (cachée derrière le devant du dossier au repos) ---- */
+.folder--peek .folder__paper--b { inset-inline: 66px 10px; }
+
+.folder__peek {
+    position: absolute;
+    left: -14px;
+    width: 148px;
+    top: -120px;
+    bottom: 16px;                 /* se termine derrière le devant du dossier */
+    overflow: hidden;             /* rien ne dépasse sous le dossier */
+    z-index: 2;
+    pointer-events: none;
+}
+
+.folder__peek img {
+    position: absolute;
+    left: 50%;
+    top: 180px;                   /* au repos : entièrement masquée par le devant */
+    width: 78px;
+    height: auto;
+    transform: translateX(-50%) rotate(0deg);
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 4px 6px rgba(42, 26, 36, 0.22));
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pfolder:hover .folder__peek img,
+    .pfolder:focus-within .folder__peek img,
+    .pfolder.is-peek .folder__peek img { transform: translateX(-50%) translateY(-86px) rotate(-5deg); }
+
+    .pfolder:hover .folder--peek .folder__paper--b,
+    .pfolder:focus-within .folder--peek .folder__paper--b,
+    .pfolder.is-peek .folder--peek .folder__paper--b { transform: translateY(-20px) rotate(4deg); }
+
+    /* écran tactile : même animation que le survol, déclenchée à l'affichage */
+    .pfolder.is-peek .pfolder__open { transform: translateY(-6px); }
+    .pfolder.is-peek .folder__paper--a { transform: translateY(-18px) rotate(-8deg); }
+    .pfolder.is-peek .folder__paper--b { transform: translateY(-26px); }
+    .pfolder.is-peek .folder__paper--c { transform: translateY(-18px) rotate(8deg); }
+    .pfolder.is-peek .folder__front { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folder__peek img { transition: none; }
+}
+
+/* ---- Galerie du popup avec vraies captures (maquettes d'appareils) ---- */
+.pd-gallery.pd-gallery--imgs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0.9rem;
+}
+
+.pd-shot { align-items: center; }
+
+.pd-shot__img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(120px, 32vw, 190px);
+}
+
+.pd-gallery--single .pd-shot__img { height: clamp(230px, 64vw, 320px); }
