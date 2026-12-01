@@ -70,7 +70,7 @@
 
             "pj.timoun.status": "En développement",
             "pj.timoun.desc": "Plateforme de mise en relation entre parents et professionnels de la garde d'enfants : recherche, profils, réservation et messagerie, avec authentification sécurisée.",
-            "pj.noread.status": "Déployé",
+            "pj.noread.status": "En ligne",
             "pj.noread.desc": "Application de suivi de lecture installable (PWA) : bibliothèque personnelle, progression et statistiques, synchronisées en temps réel.",
             "pj.trivy.status": "En développement",
             "pj.trivy.desc": "Assistant de voyage qui aide à préparer sa valise : listes intelligentes selon la destination, la durée du séjour et la météo.",

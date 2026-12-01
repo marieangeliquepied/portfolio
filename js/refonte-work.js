@@ -195,9 +195,9 @@
             el.addEventListener("click", close);
         });
     })();
-    /* ---------- 4. Services : animation des dossiers sur écran tactile ---------- */
+    /* ---------- 4. Services + projets : animation des dossiers sur écran tactile ---------- */
     (function () {
-        const cards = Array.from(document.querySelectorAll(".srvcard"));
+        const cards = Array.from(document.querySelectorAll(".srvcard, .pfolder"));
         if (!cards.length) return;
         // Sur ordinateur, le survol suffit ; ici on ne traite que le tactile.
         const touch = window.matchMedia && window.matchMedia("(hover: none)").matches;
