@@ -7,17 +7,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Marie-Angélique Pied | Carte de visite</title>
-    <meta name="description" content="Carte de visite numérique de Marie-Angélique Pied, développeuse full stack : contact, CV, portfolio et LinkedIn.">
+    <meta name="description" content="Carte de visite numérique de Marie-Angélique Pied, développeuse full stack basée en Martinique : contact, CV, portfolio et LinkedIn.">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#FFF9FC">
 
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
 
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/carte.css">
@@ -51,6 +50,7 @@
                  alt="Portrait de Marie-Angélique Pied" onerror="this.style.display='none'">
             <h1 class="card__name">Marie-Angélique Pied</h1>
             <p class="card__role" data-i18n="role">Développeuse Full Stack Web &amp; Mobile</p>
+            <p class="card__loc"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="loc">Basée en Martinique, disponible à distance</span></p>
             <p class="card__avail">
                 <span class="card__dot" aria-hidden="true"></span>
                 <span data-i18n="avail">Disponible pour de nouveaux projets</span>
@@ -132,7 +132,9 @@
             </div>
         </section>
 
-        <p class="card__foot">&copy; 2026 Marie-Angélique Pied</p>
+        <p class="card__foot">&copy; 2026 Marie-Angélique Pied
+            · <a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a>
+            · <a href="politique-de-confidentialite.html" data-i18n="footer.privacy">Politique de confidentialité</a></p>
 
     </main>
 

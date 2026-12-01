@@ -1,0 +1,136 @@
+/* ============================================================
+   PAGES LÉGALES — mentions légales, politique de confidentialité
+   Palette « rose raffiné » (identique au portfolio)
+   ============================================================ */
+
+:root {
+    --primary-strong: #BE185D;
+    --primary-dark: #BE185D;
+    --primary-darker: #9D174D;
+    --bg: #FFF9FC;
+    --surface: #FFFFFF;
+    --surface-2: #FDF2F8;
+    --text: #2A1A24;
+    --text-light: #5E4653;
+    --border: rgba(42, 26, 36, 0.10);
+    --title-font: "Manrope", sans-serif;
+    --body-font: "Inter", sans-serif;
+    --radius: 22px;
+}
+
+[data-theme="dark"] {
+    --primary-strong: #F472B6;
+    --bg: #140F14;
+    --surface: #1F1823;
+    --surface-2: #261C28;
+    --text: #F6EEF3;
+    --text-light: #B6A6B0;
+    --border: rgba(246, 238, 243, 0.12);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    line-height: 1.7;
+}
+
+.legal {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 4rem;
+}
+
+.legal__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.95rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--primary-strong);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+.legal__back:hover { border-color: var(--primary-strong); }
+
+.legal__back:focus-visible,
+.legal a:focus-visible {
+    outline: 3px solid var(--primary-strong);
+    outline-offset: 2px;
+}
+
+.legal__card {
+    margin-top: 1.5rem;
+    padding: clamp(1.4rem, 4vw, 2.5rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 14px 40px rgba(42, 26, 36, 0.06);
+}
+
+.legal h1 {
+    font-family: var(--title-font);
+    font-size: clamp(1.7rem, 5vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.legal__meta {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.legal h2 {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--title-font);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.legal p,
+.legal ul { margin-top: 0.75rem; color: var(--text-light); }
+
+.legal ul { padding-left: 1.25rem; list-style: disc; }
+.legal li + li { margin-top: 0.35rem; }
+
+.legal strong { color: var(--text); font-weight: 600; }
+
+.legal a:not(.legal__back) {
+    color: var(--primary-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.9rem;
+    padding: 1rem 1.15rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.legal dt { font-weight: 600; color: var(--text); }
+.legal dd { color: var(--text-light); overflow-wrap: anywhere; }
+
+.legal__note {
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+@media (max-width: 520px) {
+    .legal dl { grid-template-columns: 1fr; gap: 0.1rem; }
+    .legal dd { margin-bottom: 0.6rem; }
+}

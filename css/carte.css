@@ -274,3 +274,25 @@ body {
     .action { transition: none; }
     .action:hover { transform: none; }
 }
+
+/* ---- Localisation + liens légaux ---- */
+.card__loc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.card__loc svg { flex: none; color: var(--primary-strong); }
+
+.card__foot a {
+    color: var(--text-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.card__foot a:hover,
+.card__foot a:focus-visible { color: var(--primary-strong); }
