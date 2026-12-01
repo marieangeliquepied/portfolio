@@ -1924,3 +1924,37 @@ body.modal-open { overflow: hidden; }
 .modal__body .pd-links { margin-top: 0.25rem; }
 .pd-next { gap: 0.55rem; }
 .pd-next li { line-height: 1.55; }
+
+/* ---- Localisation (hero + footer) ---- */
+.hero__loc,
+.rfooter__loc {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-light);
+}
+
+.hero__loc { margin-top: 0.5rem; font-size: 0.95rem; }
+.hero__loc svg, .rfooter__loc svg { flex: none; color: var(--primary-strong); }
+.rfooter__loc { margin-top: 0.35rem; font-size: 0.88rem; }
+
+/* ---- Liens légaux du footer ---- */
+.rfooter__copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+}
+
+.rfooter__legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; }
+
+.rfooter__legal a {
+    color: var(--text-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--transition);
+}
+
+.rfooter__legal a:hover,
+.rfooter__legal a:focus-visible { color: var(--primary-strong); }

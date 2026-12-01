@@ -14,6 +14,7 @@ Site statique, léger et responsive, présentant mon parcours, mes compétences 
 - 🗂️ Dossiers empilés animés (Projets, Compétences, Parcours, Procédure), popup détaillée par projet
 - 📇 **Carte de visite numérique** (`/carte.html`) avec QR code, contact `.vcf`, CV, LinkedIn et GitHub
 - 📄 CV téléchargeable
+- 🔒 Respect de la vie privée : polices hébergées sur le site (aucun appel à Google), aucun cookie de suivi, mentions légales et politique de confidentialité
 - ♿ Attention portée à l'accessibilité (contrastes, focus, clavier, `prefers-reduced-motion`)
 
 ## Stack
@@ -31,8 +32,12 @@ Site **100 % statique**, sans dépendance ni build :
 portfolio/
 ├── index.html            # Portfolio (page unique)
 ├── carte.html            # Carte de visite numérique (QR code)
+├── mentions-legales.html # Mentions légales
+├── politique-de-confidentialite.html
 ├── css/
 │   ├── reset.css         # Reset de base
+│   ├── fonts.css         # Polices hébergées (Inter, Manrope)
+│   ├── legal.css         # Pages légales
 │   ├── refonte.css       # Design du portfolio (jetons, thème sombre, sections)
 │   └── carte.css         # Design de la carte de visite
 ├── js/
@@ -40,7 +45,7 @@ portfolio/
 │   ├── refonte.js        # Traductions FR/EN, navbar burger
 │   ├── refonte-work.js   # Accordéon, filtres, popup projet, animations
 │   └── carte.js          # Traductions FR/EN de la carte
-└── assets/               # CV, images, favicon, QR code, fichier contact (.vcf)
+└── assets/               # CV, images, polices, favicon, QR code, fichier contact (.vcf)
 ```
 
 ## Lancer en local

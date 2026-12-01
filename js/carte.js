@@ -13,6 +13,9 @@
         fr: {
             "role": "Développeuse Full Stack Web & Mobile",
             "avail": "Disponible pour de nouveaux projets",
+            "loc": "Basée en Martinique, disponible à distance",
+            "footer.legal": "Mentions légales",
+            "footer.privacy": "Politique de confidentialité",
             "save": "Enregistrer mon contact",
             "save.sub": "Ajouter à mes contacts",
             "email": "M'écrire un email",
@@ -27,6 +30,9 @@
         en: {
             "role": "Full Stack Web & Mobile Developer",
             "avail": "Available for new projects",
+            "loc": "Based in Martinique, available remotely",
+            "footer.legal": "Legal notice",
+            "footer.privacy": "Privacy policy",
             "save": "Save my contact",
             "save.sub": "Add to your contacts",
             "email": "Email me",
