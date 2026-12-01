@@ -1879,3 +1879,28 @@ body.modal-open { overflow: hidden; }
     background: var(--primary-dark);
     border-radius: 50%;
 }
+
+/* ---- Prochaines étapes : liste à puces dans le popup ---- */
+.pd-next {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.pd-next li {
+    position: relative;
+    padding-left: 1.4rem;
+}
+
+.pd-next li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.55em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+}
