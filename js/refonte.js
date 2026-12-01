@@ -101,8 +101,8 @@
             "skills.front.desc": "Interfaces responsive, accessibles et design d'expérience utilisateur.",
             "skills.back.title": "Backend",
             "skills.back.desc": "API, logique serveur, bases de données relationnelles et analyse de données.",
-            "skills.tools.title": "Outils & Design",
-            "skills.tools.desc": "Versionnement, déploiement cloud, environnement de développement et design.",
+            "skills.tools.title": "Outils, Design & IA",
+            "skills.tools.desc": "Versionnement, déploiement cloud, environnement de développement, design et IA.",
 
             "parcours.exp.heading": "Expériences & Stages",
             "parcours.exp.eclaireurs.title": "Stage — Développeuse web",
@@ -258,8 +258,8 @@
             "skills.front.desc": "Responsive, accessible interfaces and user-centered UI/UX design.",
             "skills.back.title": "Backend",
             "skills.back.desc": "APIs, server logic, relational databases and data analysis.",
-            "skills.tools.title": "Tools & Design",
-            "skills.tools.desc": "Version control, cloud deployment, development environment and design.",
+            "skills.tools.title": "Tools, Design & AI",
+            "skills.tools.desc": "Version control, cloud deployment, development environment, design and AI.",
 
             "parcours.exp.heading": "Experience & Internships",
             "parcours.exp.eclaireurs.title": "Internship — Web Developer",
