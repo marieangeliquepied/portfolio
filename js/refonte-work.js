@@ -37,17 +37,43 @@
             }
         }
 
+        function openStack(stack) {
+            stacks.forEach(function (s) { setOpen(s, s === stack); });
+        }
+
         stacks.forEach(function (stack) {
             const open = stack.classList.contains("is-open");
             setOpen(stack, open);
             tabOf(stack).addEventListener("click", function () {
                 const willOpen = !stack.classList.contains("is-open");
                 if (willOpen) {
-                    stacks.forEach(function (s) { if (s !== stack) setOpen(s, false); });
+                    openStack(stack);
+                } else {
+                    setOpen(stack, false);
                 }
-                setOpen(stack, willOpen);
             });
         });
+
+        // Ouvrir le dossier correspondant lors d'un clic sur un lien ancre (#projets, #competences, etc.)
+        function openByHash(hash) {
+            if (!hash || hash.length < 2) return;
+            const target = document.getElementById(hash.slice(1));
+            if (target && target.matches(".stack[data-stack]")) {
+                openStack(target);
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener("click", function () {
+                openByHash(link.getAttribute("href"));
+            });
+        });
+
+        window.addEventListener("hashchange", function () {
+            openByHash(window.location.hash);
+        });
+
+        if (window.location.hash) openByHash(window.location.hash);
     })();
 
     /* ---------- 2. Filtres projets ---------- */

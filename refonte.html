@@ -46,7 +46,6 @@
                 <li><a href="#parcours" data-i18n="nav.parcours">Parcours</a></li>
                 <li><a href="#procedure" data-i18n="nav.procedure">Procédure</a></li>
                 <li><a href="#services" data-i18n="nav.services">Services</a></li>
-                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
             <div class="rnav__group rnav__group--right">
                 <span class="rnav__sep" aria-hidden="true"></span>
@@ -170,11 +169,10 @@
         <!-- ============ DOSSIERS EMPILÉS (accordéon) ============ -->
         <section class="stacks wrap">
 
-            <!-- Projets réalisés -->
+            <!-- Projets -->
             <div class="stack is-open" id="projets" data-stack>
                 <button class="stack__tab" type="button" aria-expanded="true" aria-controls="panel-projets">
-                    <span class="stack__fold" aria-hidden="true"></span>
-                    <span class="stack__label" data-i18n="stack.projets">Projets réalisés</span>
+                    <span class="stack__label" data-i18n="stack.projets">Projets</span>
                     <span class="stack__chev" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                     </span>
@@ -195,7 +193,12 @@
                             <article class="pfolder" data-type="saas">
                                 <button class="pfolder__open" type="button" data-project="timoun" aria-haspopup="dialog" aria-labelledby="pf-timoun">
                                     <span class="folder" aria-hidden="true">
-                                        <span class="folder__tab"></span><span class="folder__paper folder__paper--a"></span><span class="folder__paper folder__paper--b"></span><span class="folder__front"></span>
+                                        <span class="folder__tab"></span>
+                                        <span class="folder__back"></span>
+                                        <span class="folder__paper folder__paper--a"></span>
+                                        <span class="folder__paper folder__paper--b"></span>
+                                        <span class="folder__paper folder__paper--c"></span>
+                                        <span class="folder__front"></span>
                                     </span>
                                     <span class="pfolder__name" id="pf-timoun">Ti Moun</span>
                                 </button>
@@ -222,7 +225,12 @@
                             <article class="pfolder" data-type="site">
                                 <button class="pfolder__open" type="button" data-project="eclaireurs" aria-haspopup="dialog" aria-labelledby="pf-eclaireurs">
                                     <span class="folder" aria-hidden="true">
-                                        <span class="folder__tab"></span><span class="folder__paper folder__paper--a"></span><span class="folder__paper folder__paper--b"></span><span class="folder__front"></span>
+                                        <span class="folder__tab"></span>
+                                        <span class="folder__back"></span>
+                                        <span class="folder__paper folder__paper--a"></span>
+                                        <span class="folder__paper folder__paper--b"></span>
+                                        <span class="folder__paper folder__paper--c"></span>
+                                        <span class="folder__front"></span>
                                     </span>
                                     <span class="pfolder__name" id="pf-eclaireurs">Les Éclaireurs</span>
                                 </button>
@@ -247,7 +255,12 @@
                             <article class="pfolder" data-type="app">
                                 <button class="pfolder__open" type="button" data-project="noread" aria-haspopup="dialog" aria-labelledby="pf-noread">
                                     <span class="folder" aria-hidden="true">
-                                        <span class="folder__tab"></span><span class="folder__paper folder__paper--a"></span><span class="folder__paper folder__paper--b"></span><span class="folder__front"></span>
+                                        <span class="folder__tab"></span>
+                                        <span class="folder__back"></span>
+                                        <span class="folder__paper folder__paper--a"></span>
+                                        <span class="folder__paper folder__paper--b"></span>
+                                        <span class="folder__paper folder__paper--c"></span>
+                                        <span class="folder__front"></span>
                                     </span>
                                     <span class="pfolder__name" id="pf-noread">Noread</span>
                                 </button>
@@ -274,7 +287,12 @@
                             <article class="pfolder" data-type="app">
                                 <button class="pfolder__open" type="button" data-project="trivy" aria-haspopup="dialog" aria-labelledby="pf-trivy">
                                     <span class="folder" aria-hidden="true">
-                                        <span class="folder__tab"></span><span class="folder__paper folder__paper--a"></span><span class="folder__paper folder__paper--b"></span><span class="folder__front"></span>
+                                        <span class="folder__tab"></span>
+                                        <span class="folder__back"></span>
+                                        <span class="folder__paper folder__paper--a"></span>
+                                        <span class="folder__paper folder__paper--b"></span>
+                                        <span class="folder__paper folder__paper--c"></span>
+                                        <span class="folder__front"></span>
                                     </span>
                                     <span class="pfolder__name" id="pf-trivy">Trivy</span>
                                 </button>
@@ -302,39 +320,347 @@
                 </div>
             </div>
 
-            <!-- Compétences (à venir) -->
+            <!-- Compétences -->
             <div class="stack" id="competences" data-stack>
                 <button class="stack__tab" type="button" aria-expanded="false" aria-controls="panel-skills">
-                    <span class="stack__fold" aria-hidden="true"></span>
                     <span class="stack__label" data-i18n="stack.skills">Compétences</span>
                     <span class="stack__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
                 </button>
-                <div class="stack__panel" id="panel-skills"><div class="stack__inner"><p class="stack__soon" data-i18n="stack.soon">Section à venir.</p></div></div>
+                <div class="stack__panel" id="panel-skills">
+                    <div class="stack__inner">
+                        <div class="skgrid">
+
+                            <!-- Frontend -->
+                            <article class="skcard">
+                                <div class="skcard__body">
+                                    <div class="skcard__head">
+                                        <span class="skcard__icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3" y="4" width="18" height="15" rx="2.5" /><path d="M3 9h18" /><path d="M8 14l2 2-2 2" /><path d="M13 18h3" />
+                                            </svg>
+                                        </span>
+                                        <h3 class="skcard__title" data-i18n="skills.front.title">Frontend</h3>
+                                    </div>
+                                    <p class="skcard__desc" data-i18n="skills.front.desc">Interfaces responsive, accessibles et design d'expérience utilisateur.</p>
+                                    <ul class="skcard__tags">
+                                        <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li>
+                                        <li>React</li><li>Next.js</li><li>Tailwind CSS</li><li>Figma</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <!-- Backend -->
+                            <article class="skcard">
+                                <div class="skcard__body">
+                                    <div class="skcard__head">
+                                        <span class="skcard__icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                                <ellipse cx="12" cy="5.5" rx="7" ry="3" /><path d="M5 5.5V18c0 1.7 3.1 3 7 3s7-1.3 7-3V5.5" /><path d="M5 11.8c0 1.7 3.1 3 7 3s7-1.3 7-3" />
+                                            </svg>
+                                        </span>
+                                        <h3 class="skcard__title" data-i18n="skills.back.title">Backend</h3>
+                                    </div>
+                                    <p class="skcard__desc" data-i18n="skills.back.desc">API, logique serveur, bases de données relationnelles et analyse de données.</p>
+                                    <ul class="skcard__tags">
+                                        <li>Node.js</li><li>PHP</li><li>Laravel</li><li>Supabase</li>
+                                        <li>PostgreSQL</li><li>MySQL</li><li>Python</li><li>SQL</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                            <!-- Outils & DevOps -->
+                            <article class="skcard">
+                                <div class="skcard__body">
+                                    <div class="skcard__head">
+                                        <span class="skcard__icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                                            </svg>
+                                        </span>
+                                        <h3 class="skcard__title" data-i18n="skills.tools.title">Outils &amp; DevOps</h3>
+                                    </div>
+                                    <p class="skcard__desc" data-i18n="skills.tools.desc">Versionnement, déploiement cloud, environnement de développement et BI.</p>
+                                    <ul class="skcard__tags">
+                                        <li>Git</li><li>GitHub</li><li>VS Code</li><li>Vercel</li>
+                                        <li>Laravel Cloud</li><li>Looker Studio</li>
+                                    </ul>
+                                </div>
+                            </article>
+
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Parcours (à venir) -->
+            <!-- Parcours -->
             <div class="stack" id="parcours" data-stack>
                 <button class="stack__tab" type="button" aria-expanded="false" aria-controls="panel-parcours">
-                    <span class="stack__fold" aria-hidden="true"></span>
                     <span class="stack__label" data-i18n="stack.parcours">Parcours</span>
                     <span class="stack__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
                 </button>
-                <div class="stack__panel" id="panel-parcours"><div class="stack__inner"><p class="stack__soon" data-i18n="stack.soon">Section à venir.</p></div></div>
+                <div class="stack__panel" id="panel-parcours">
+                    <div class="stack__inner">
+                        <div class="parcours">
+
+                            <!-- Expériences & Stages -->
+                            <div class="parcours__col">
+                                <h3 class="parcours__heading" data-i18n="parcours.exp.heading">Expériences &amp; Stages</h3>
+                                <ol class="timeline">
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.exp.eclaireurs.title">Stage — Développeuse web</h4>
+                                            <span class="tl-item__date" data-i18n="parcours.exp.eclaireurs.date">Août – Oct. 2026</span>
+                                        </div>
+                                        <p class="tl-item__org" data-i18n="parcours.exp.eclaireurs.org">Association Les Éclaireurs · Martinique</p>
+                                        <p class="tl-item__desc" data-i18n="parcours.exp.eclaireurs.desc">Conception et développement du site web de l'association : base de données, back-office et interface publique (Laravel, PHP, MySQL).</p>
+                                    </li>
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.exp.data.title">Analyste de données</h4>
+                                            <span class="tl-item__date">2025 – 2026</span>
+                                        </div>
+                                        <p class="tl-item__desc" data-i18n="parcours.exp.data.desc">Nettoyage et organisation de bases de données (SQL, Python), création de dashboards interactifs, études de marché et sondages.</p>
+                                    </li>
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.exp.coord.title">Coordinatrice d'activité</h4>
+                                            <span class="tl-item__date">2024 – 2025</span>
+                                        </div>
+                                        <p class="tl-item__org" data-i18n="parcours.exp.coord.org">Centre de formation · Martinique</p>
+                                        <p class="tl-item__desc" data-i18n="parcours.exp.coord.desc">Gestion des plannings et dossiers pédagogiques, tableaux de bord Excel, reporting mensuel et digitalisation des inscriptions.</p>
+                                    </li>
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.exp.ecom.title">Auto-entrepreneure — E-commerce</h4>
+                                            <span class="tl-item__date">2022 – 2024</span>
+                                        </div>
+                                        <p class="tl-item__desc" data-i18n="parcours.exp.ecom.desc">Gestion complète d'une boutique en ligne, logistique, service client et gestion des données produits.</p>
+                                    </li>
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.exp.admin.title">Assistante Administrative &amp; Formation</h4>
+                                            <span class="tl-item__date">2021 – 2022</span>
+                                        </div>
+                                        <p class="tl-item__org" data-i18n="parcours.exp.admin.org">Prisme Ingénierie · Martinique</p>
+                                        <p class="tl-item__desc" data-i18n="parcours.exp.admin.desc">Gestion des dossiers de formation, préparation aux audits Qualiopi, accueil et support administratif.</p>
+                                    </li>
+                                    <li class="tl-item tl-item--more">
+                                        <span data-i18n="parcours.exp.more">+ d'autres expériences professionnelles</span>
+                                    </li>
+                                </ol>
+                            </div>
+
+                            <!-- Formations -->
+                            <div class="parcours__col">
+                                <h3 class="parcours__heading" data-i18n="parcours.edu.heading">Formations</h3>
+                                <ol class="timeline">
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.edu.ibm.title">Certificat Professionnel UI/UX Designer</h4>
+                                            <span class="tl-item__badge" data-i18n="parcours.edu.ibm.badge">En cours</span>
+                                        </div>
+                                        <p class="tl-item__org" data-i18n="parcours.edu.ibm.org">IBM · En ligne · Débuté en novembre 2026</p>
+                                    </li>
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.edu.dwwm.title">Développeuse Web &amp; Web Mobile</h4>
+                                            <span class="tl-item__badge tl-item__badge--wait" data-i18n="parcours.edu.dwwm.badge">Jury passé · Résultats en attente</span>
+                                        </div>
+                                        <p class="tl-item__org" data-i18n="parcours.edu.dwwm.org">Titre professionnel RNCP (niveau 5) · IMFPA · Terminée en novembre 2026</p>
+                                    </li>
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.edu.google.title">Certificat Google Data Analytics</h4>
+                                            <span class="tl-item__date">2025</span>
+                                        </div>
+                                        <p class="tl-item__org" data-i18n="parcours.edu.google.org">Coursera · Distanciel</p>
+                                    </li>
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.edu.bachelor.title">Bachelor Gestionnaire RH</h4>
+                                            <span class="tl-item__date">2019</span>
+                                        </div>
+                                        <p class="tl-item__org" data-i18n="parcours.edu.bachelor.org">ESTC Marseille · Distanciel</p>
+                                    </li>
+                                    <li class="tl-item">
+                                        <div class="tl-item__head">
+                                            <h4 class="tl-item__title" data-i18n="parcours.edu.bts.title">BTS Assistant Manager</h4>
+                                            <span class="tl-item__date">2017</span>
+                                        </div>
+                                        <p class="tl-item__org" data-i18n="parcours.edu.bts.org">Lycée technique Joseph Gaillard · Martinique</p>
+                                    </li>
+                                    <li class="tl-item tl-item--more">
+                                        <span data-i18n="parcours.edu.more">+ d'autres diplômes / formations</span>
+                                    </li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Procédure de travail (à venir) -->
+            <!-- Procédure de travail -->
             <div class="stack" id="procedure" data-stack>
                 <button class="stack__tab" type="button" aria-expanded="false" aria-controls="panel-procedure">
-                    <span class="stack__fold" aria-hidden="true"></span>
                     <span class="stack__label" data-i18n="stack.procedure">Procédure de travail</span>
                     <span class="stack__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
                 </button>
-                <div class="stack__panel" id="panel-procedure"><div class="stack__inner"><p class="stack__soon" data-i18n="stack.soon">Section à venir.</p></div></div>
+                <div class="stack__panel" id="panel-procedure">
+                    <div class="stack__inner">
+                        <ol class="proc-grid">
+                            <li class="proc-step">
+                                <span class="proc-step__num" aria-hidden="true">01</span>
+                                <h3 class="proc-step__title" data-i18n="proc.s1.title">RDV client</h3>
+                                <p class="proc-step__desc" data-i18n="proc.s1.desc">Échange sur le besoin, les objectifs et le contexte du projet.</p>
+                            </li>
+                            <li class="proc-step">
+                                <span class="proc-step__num" aria-hidden="true">02</span>
+                                <h3 class="proc-step__title" data-i18n="proc.s2.title">Audit &amp; cadrage</h3>
+                                <p class="proc-step__desc" data-i18n="proc.s2.desc">Phase d'audit, cadrage du périmètre et rédaction du cahier des charges.</p>
+                            </li>
+                            <li class="proc-step">
+                                <span class="proc-step__num" aria-hidden="true">03</span>
+                                <h3 class="proc-step__title" data-i18n="proc.s3.title">Conception</h3>
+                                <p class="proc-step__desc" data-i18n="proc.s3.desc">Choix techniques, architecture et modélisation des données.</p>
+                            </li>
+                            <li class="proc-step">
+                                <span class="proc-step__num" aria-hidden="true">04</span>
+                                <h3 class="proc-step__title" data-i18n="proc.s4.title">Maquettes &amp; prototype</h3>
+                                <p class="proc-step__desc" data-i18n="proc.s4.desc">Wireframes, design d'interface et prototype interactif.</p>
+                            </li>
+                            <li class="proc-step">
+                                <span class="proc-step__num" aria-hidden="true">05</span>
+                                <h3 class="proc-step__title" data-i18n="proc.s5.title">Développement &amp; tests</h3>
+                                <p class="proc-step__desc" data-i18n="proc.s5.desc">Développement (code), intégration et tests fonctionnels.</p>
+                            </li>
+                            <li class="proc-step">
+                                <span class="proc-step__num" aria-hidden="true">06</span>
+                                <h3 class="proc-step__title" data-i18n="proc.s6.title">Mise en production</h3>
+                                <p class="proc-step__desc" data-i18n="proc.s6.desc">Déploiement, vérifications finales et mise en ligne.</p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
             </div>
 
         </section>
 
+        <!-- ============ MES SERVICES ============ -->
+        <section id="services" class="services wrap">
+            <h2 class="section-title section-title--center" data-i18n="services.title">Mes services</h2>
+
+            <div class="srvgrid">
+
+                <article class="srvcard">
+                    <span class="folder" aria-hidden="true">
+                        <span class="folder__tab"></span>
+                        <span class="folder__back"></span>
+                        <span class="folder__paper folder__paper--a"></span>
+                        <span class="folder__paper folder__paper--b"></span>
+                        <span class="folder__paper folder__paper--c"></span>
+                        <span class="folder__front"></span>
+                    </span>
+                    <h3 class="srvcard__title" data-i18n="services.mobile.title">Application mobile (iOS &amp; Android)</h3>
+                    <p class="srvcard__desc" data-i18n="services.mobile.desc">Applications cross-platform fluides et soignées, adaptées à vos utilisateurs.</p>
+                </article>
+
+                <article class="srvcard">
+                    <span class="folder" aria-hidden="true">
+                        <span class="folder__tab"></span>
+                        <span class="folder__back"></span>
+                        <span class="folder__paper folder__paper--a"></span>
+                        <span class="folder__paper folder__paper--b"></span>
+                        <span class="folder__paper folder__paper--c"></span>
+                        <span class="folder__front"></span>
+                    </span>
+                    <h3 class="srvcard__title" data-i18n="services.web.title">Application Web</h3>
+                    <p class="srvcard__desc" data-i18n="services.web.desc">Sites vitrines et applications web sur mesure, rapides et responsives.</p>
+                </article>
+
+                <article class="srvcard">
+                    <span class="folder" aria-hidden="true">
+                        <span class="folder__tab"></span>
+                        <span class="folder__back"></span>
+                        <span class="folder__paper folder__paper--a"></span>
+                        <span class="folder__paper folder__paper--b"></span>
+                        <span class="folder__paper folder__paper--c"></span>
+                        <span class="folder__front"></span>
+                    </span>
+                    <h3 class="srvcard__title" data-i18n="services.saas.title">SaaS</h3>
+                    <p class="srvcard__desc" data-i18n="services.saas.desc">Plateformes complètes avec authentification, base de données et tableaux de bord.</p>
+                </article>
+
+                <article class="srvcard">
+                    <span class="folder" aria-hidden="true">
+                        <span class="folder__tab"></span>
+                        <span class="folder__back"></span>
+                        <span class="folder__paper folder__paper--a"></span>
+                        <span class="folder__paper folder__paper--b"></span>
+                        <span class="folder__paper folder__paper--c"></span>
+                        <span class="folder__front"></span>
+                    </span>
+                    <h3 class="srvcard__title" data-i18n="services.uiux.title">Refonte UI/UX design</h3>
+                    <p class="srvcard__desc" data-i18n="services.uiux.desc">Modernisation d'interfaces, maquettes Figma et amélioration de l'expérience.</p>
+                </article>
+
+            </div>
+        </section>
+
     </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="contact" class="rfooter">
+        <div class="rfooter__inner wrap">
+
+            <div class="rfooter__col rfooter__profile">
+                <img class="rfooter__avatar" src="assets/img/avatar.png" alt="Portrait de Marie-Angélique Pied" onerror="this.style.display='none'">
+                <h2 class="rfooter__name">Marie-Angélique Pied</h2>
+                <p class="rfooter__role" data-i18n="hero.role">Développeuse Full Stack Web &amp; Mobile</p>
+                <div class="rfooter__socials">
+                    <a href="https://github.com/marieangeliquepied" target="_blank" rel="noopener" aria-label="GitHub" class="btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/marieangeliquepied" target="_blank" rel="noopener" aria-label="LinkedIn" class="btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                    </a>
+                    <a href="mailto:mapied.freelance@gmail.com" aria-label="Email" class="btn-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="rfooter__col rfooter__nav">
+                <div>
+                    <h3 class="rfooter__heading" data-i18n="footer.links">Liens rapides</h3>
+                    <ul class="rfooter__list">
+                        <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+                        <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+                        <li><a href="#parcours" data-i18n="nav.parcours">Parcours</a></li>
+                        <li><a href="#procedure" data-i18n="nav.procedure">Procédure</a></li>
+                        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="rfooter__heading" data-i18n="footer.services">Services</h3>
+                    <ul class="rfooter__list">
+                        <li><a href="#services" data-i18n="services.mobile.short">Application mobile</a></li>
+                        <li><a href="#services" data-i18n="services.web.title">Application Web</a></li>
+                        <li><a href="#services" data-i18n="services.saas.title">SaaS</a></li>
+                        <li><a href="#services" data-i18n="services.uiux.title">Refonte UI/UX design</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="rfooter__col rfooter__cta">
+                <h3 class="rfooter__cta-title" data-i18n="footer.cta.title">Travaillons ensemble !</h3>
+                <p class="rfooter__cta-text" data-i18n="footer.cta.text">Un projet, une opportunité ou une refonte en tête ? Écrivez-moi, je réponds avec plaisir.</p>
+                <a href="mailto:mapied.freelance@gmail.com" class="btn btn--primary" data-i18n="footer.cta.btn">Me contacter</a>
+            </div>
+
+        </div>
+        <p class="rfooter__copy wrap">&copy; 2026 Marie-Angélique Pied</p>
+    </footer>
 
     <!-- ============ POPUP PROJET ============ -->
     <div class="modal" id="pj-modal" hidden>

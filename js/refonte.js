@@ -37,7 +37,7 @@
             "what.uiux.title": "UI / UX Design",
             "what.uiux.desc": "Un design intuitif et soigné, avec des interfaces que les utilisateurs adorent.",
 
-            "stack.projets": "Projets réalisés",
+            "stack.projets": "Projets",
             "stack.skills": "Compétences",
             "stack.parcours": "Parcours",
             "stack.procedure": "Procédure de travail",
@@ -75,7 +75,77 @@
             "pj.trivy.status": "En développement",
             "pj.trivy.desc": "Assistant de voyage qui aide à préparer sa valise : listes intelligentes selon la destination, la durée du séjour et la météo.",
             "pj.eclaireurs.status": "En développement",
-            "pj.eclaireurs.desc": "Site web de l'association Les Éclaireurs, développé pendant mon stage. Pas encore déployé : démo à venir."
+            "pj.eclaireurs.desc": "Site web de l'association Les Éclaireurs, développé pendant mon stage. Pas encore déployé : démo à venir.",
+
+            "skills.front.title": "Frontend",
+            "skills.front.desc": "Interfaces responsive, accessibles et design d'expérience utilisateur.",
+            "skills.back.title": "Backend",
+            "skills.back.desc": "API, logique serveur, bases de données relationnelles et analyse de données.",
+            "skills.tools.title": "Outils & DevOps",
+            "skills.tools.desc": "Versionnement, déploiement cloud, environnement de développement et BI.",
+
+            "parcours.exp.heading": "Expériences & Stages",
+            "parcours.exp.eclaireurs.title": "Stage — Développeuse web",
+            "parcours.exp.eclaireurs.date": "Août – Oct. 2026",
+            "parcours.exp.eclaireurs.org": "Association Les Éclaireurs · Martinique",
+            "parcours.exp.eclaireurs.desc": "Conception et développement du site web de l'association : base de données, back-office et interface publique (Laravel, PHP, MySQL).",
+            "parcours.exp.data.title": "Analyste de données",
+            "parcours.exp.data.desc": "Nettoyage et organisation de bases de données (SQL, Python), création de dashboards interactifs, études de marché et sondages.",
+            "parcours.exp.coord.title": "Coordinatrice d'activité",
+            "parcours.exp.coord.org": "Centre de formation · Martinique",
+            "parcours.exp.coord.desc": "Gestion des plannings et dossiers pédagogiques, tableaux de bord Excel, reporting mensuel et digitalisation des inscriptions.",
+            "parcours.exp.ecom.title": "Auto-entrepreneure — E-commerce",
+            "parcours.exp.ecom.desc": "Gestion complète d'une boutique en ligne, logistique, service client et gestion des données produits.",
+            "parcours.exp.admin.title": "Assistante Administrative & Formation",
+            "parcours.exp.admin.org": "Prisme Ingénierie · Martinique",
+            "parcours.exp.admin.desc": "Gestion des dossiers de formation, préparation aux audits Qualiopi, accueil et support administratif.",
+
+            "parcours.edu.heading": "Formations",
+            "parcours.edu.ibm.title": "Certificat Professionnel UI/UX Designer",
+            "parcours.edu.ibm.badge": "En cours",
+            "parcours.edu.ibm.org": "IBM · En ligne · Débuté en novembre 2026",
+            "parcours.edu.dwwm.title": "Développeuse Web & Web Mobile",
+            "parcours.edu.dwwm.badge": "Jury passé · Résultats en attente",
+            "parcours.edu.dwwm.org": "Titre professionnel RNCP (niveau 5) · IMFPA · Terminée en novembre 2026",
+            "parcours.edu.google.title": "Certificat Google Data Analytics",
+            "parcours.edu.google.org": "Coursera · Distanciel",
+            "parcours.edu.bachelor.title": "Bachelor Gestionnaire RH",
+            "parcours.edu.bachelor.org": "ESTC Marseille · Distanciel",
+            "parcours.edu.bts.title": "BTS Assistant Manager",
+            "parcours.edu.bts.org": "Lycée technique Joseph Gaillard · Martinique",
+            "parcours.exp.more": "+ d'autres expériences professionnelles",
+            "parcours.edu.more": "+ d'autres diplômes / formations",
+
+            "proc.s1.title": "RDV client",
+            "proc.s1.desc": "Échange sur le besoin, les objectifs et le contexte du projet.",
+            "proc.s2.title": "Audit & cadrage",
+            "proc.s2.desc": "Phase d'audit, cadrage du périmètre et rédaction du cahier des charges.",
+            "proc.s3.title": "Conception",
+            "proc.s3.desc": "Choix techniques, architecture et modélisation des données.",
+            "proc.s4.title": "Maquettes & prototype",
+            "proc.s4.desc": "Wireframes, design d'interface et prototype interactif.",
+            "proc.s5.title": "Développement & tests",
+            "proc.s5.desc": "Développement (code), intégration et tests fonctionnels.",
+            "proc.s6.title": "Mise en production",
+            "proc.s6.desc": "Déploiement, vérifications finales et mise en ligne.",
+
+            "services.title": "Mes services",
+            "services.soon": "Visuel à venir",
+            "services.mobile.title": "Application mobile (iOS & Android)",
+            "services.mobile.short": "Application mobile",
+            "services.mobile.desc": "Applications cross-platform fluides et soignées, adaptées à vos utilisateurs.",
+            "services.web.title": "Application Web",
+            "services.web.desc": "Sites vitrines et applications web sur mesure, rapides et responsives.",
+            "services.saas.title": "SaaS",
+            "services.saas.desc": "Plateformes complètes avec authentification, base de données et tableaux de bord.",
+            "services.uiux.title": "Refonte UI/UX design",
+            "services.uiux.desc": "Modernisation d'interfaces, maquettes Figma et amélioration de l'expérience.",
+
+            "footer.links": "Liens rapides",
+            "footer.services": "Services",
+            "footer.cta.title": "Travaillons ensemble !",
+            "footer.cta.text": "Un projet, une opportunité ou une refonte en tête ? Écrivez-moi, je réponds avec plaisir.",
+            "footer.cta.btn": "Me contacter"
         },
         en: {
             "nav.projects": "Projects",
@@ -142,7 +212,77 @@
             "pj.trivy.status": "In development",
             "pj.trivy.desc": "Travel assistant that helps you pack your suitcase: smart lists based on destination, trip length and weather.",
             "pj.eclaireurs.status": "In development",
-            "pj.eclaireurs.desc": "Website for the Les Éclaireurs association, built during my internship. Not deployed yet: demo coming soon."
+            "pj.eclaireurs.desc": "Website for the Les Éclaireurs association, built during my internship. Not deployed yet: demo coming soon.",
+
+            "skills.front.title": "Frontend",
+            "skills.front.desc": "Responsive, accessible interfaces and user-centered UI/UX design.",
+            "skills.back.title": "Backend",
+            "skills.back.desc": "APIs, server logic, relational databases and data analysis.",
+            "skills.tools.title": "Tools & DevOps",
+            "skills.tools.desc": "Version control, cloud deployment, development environment and BI.",
+
+            "parcours.exp.heading": "Experience & Internships",
+            "parcours.exp.eclaireurs.title": "Internship — Web Developer",
+            "parcours.exp.eclaireurs.date": "Aug – Oct 2026",
+            "parcours.exp.eclaireurs.org": "Les Éclaireurs Association · Martinique",
+            "parcours.exp.eclaireurs.desc": "Designed and built the association's website: database, back-office and public interface (Laravel, PHP, MySQL).",
+            "parcours.exp.data.title": "Data Analyst",
+            "parcours.exp.data.desc": "Database cleaning and structuring (SQL, Python), interactive dashboards, market research and surveys.",
+            "parcours.exp.coord.title": "Activity Coordinator",
+            "parcours.exp.coord.org": "Training Center · Martinique",
+            "parcours.exp.coord.desc": "Schedule and curriculum management, Excel dashboards, monthly reporting and registration digitization.",
+            "parcours.exp.ecom.title": "Self-employed — E-commerce",
+            "parcours.exp.ecom.desc": "End-to-end management of an online store, logistics, customer service and product data.",
+            "parcours.exp.admin.title": "Administrative & Training Assistant",
+            "parcours.exp.admin.org": "Prisme Ingénierie · Martinique",
+            "parcours.exp.admin.desc": "Training file management, Qualiopi audit preparation, reception and administrative support.",
+
+            "parcours.edu.heading": "Education",
+            "parcours.edu.ibm.title": "IBM UI/UX Designer Professional Certificate",
+            "parcours.edu.ibm.badge": "In progress",
+            "parcours.edu.ibm.org": "IBM · Online · Started November 2026",
+            "parcours.edu.dwwm.title": "Web & Mobile Web Developer",
+            "parcours.edu.dwwm.badge": "Jury completed · Awaiting results",
+            "parcours.edu.dwwm.org": "RNCP Professional Title (Level 5) · IMFPA · Completed November 2026",
+            "parcours.edu.google.title": "Google Data Analytics Certificate",
+            "parcours.edu.google.org": "Coursera · Remote",
+            "parcours.edu.bachelor.title": "Bachelor in HR Management",
+            "parcours.edu.bachelor.org": "ESTC Marseille · Remote",
+            "parcours.edu.bts.title": "BTS Assistant Manager",
+            "parcours.edu.bts.org": "Lycée technique Joseph Gaillard · Martinique",
+            "parcours.exp.more": "+ other professional experiences",
+            "parcours.edu.more": "+ other degrees & training",
+
+            "proc.s1.title": "Client meeting",
+            "proc.s1.desc": "Discussing your needs, goals and project context.",
+            "proc.s2.title": "Audit & scoping",
+            "proc.s2.desc": "Audit phase, scope definition and functional specifications.",
+            "proc.s3.title": "Architecture",
+            "proc.s3.desc": "Technical choices, architecture and data modeling.",
+            "proc.s4.title": "Wireframes & prototype",
+            "proc.s4.desc": "Wireframes, UI design and interactive prototype.",
+            "proc.s5.title": "Development & testing",
+            "proc.s5.desc": "Coding, integration and functional testing.",
+            "proc.s6.title": "Launch",
+            "proc.s6.desc": "Deployment, final checks and going live.",
+
+            "services.title": "My services",
+            "services.soon": "Visual coming soon",
+            "services.mobile.title": "Mobile App (iOS & Android)",
+            "services.mobile.short": "Mobile App",
+            "services.mobile.desc": "Smooth, polished cross-platform apps tailored to your users.",
+            "services.web.title": "Web Application",
+            "services.web.desc": "Custom websites and web apps, fast and responsive.",
+            "services.saas.title": "SaaS",
+            "services.saas.desc": "Complete platforms with authentication, databases and dashboards.",
+            "services.uiux.title": "UI/UX Redesign",
+            "services.uiux.desc": "Interface modernization, Figma mockups and UX improvements.",
+
+            "footer.links": "Quick links",
+            "footer.services": "Services",
+            "footer.cta.title": "Let's work together!",
+            "footer.cta.text": "Have a project, opportunity or redesign in mind? Reach out, I'd love to chat.",
+            "footer.cta.btn": "Contact me"
         }
     };
 
@@ -209,7 +349,41 @@
     const nav = document.querySelector(".rnav");
     const toggle = document.getElementById("nav-toggle");
     const menu = document.getElementById("nav-menu");
+    const rightGroup = document.querySelector(".rnav__group--right");
+    const langBtn = document.getElementById("lang-toggle");
+    const themeBtn = document.getElementById("theme-toggle");
     if (!nav || !toggle || !menu) return;
+
+    // Sur mobile (<= 820px), déplacer langue et thème dans le menu burger sous les onglets
+    const mq = window.matchMedia("(max-width: 820px)");
+    let mobileActions = null;
+
+    function syncActionsLocation() {
+        if (!rightGroup || !langBtn || !themeBtn) return;
+        if (mq.matches) {
+            if (!mobileActions) {
+                mobileActions = document.createElement("li");
+                mobileActions.className = "rnav__mobile-actions";
+                menu.appendChild(mobileActions);
+            }
+            mobileActions.appendChild(langBtn);
+            mobileActions.appendChild(themeBtn);
+        } else {
+            rightGroup.insertBefore(langBtn, toggle);
+            rightGroup.insertBefore(themeBtn, toggle);
+            if (mobileActions && mobileActions.parentNode) {
+                mobileActions.parentNode.removeChild(mobileActions);
+                mobileActions = null;
+            }
+        }
+    }
+
+    syncActionsLocation();
+    if (mq.addEventListener) {
+        mq.addEventListener("change", syncActionsLocation);
+    } else if (mq.addListener) {
+        mq.addListener(syncActionsLocation);
+    }
 
     function setOpen(open) {
         nav.classList.toggle("is-open", open);
