@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Pied;Marie-Angélique;;;
+FN:Marie-Angélique Pied
+TITLE:Développeuse Full Stack Web & Mobile
+EMAIL;TYPE=INTERNET,WORK:mapied.freelance@gmail.com
+URL;TYPE=WORK:https://marieangeliquepied.dev
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/marieangeliquepied
+URL;TYPE=GitHub:https://github.com/marieangeliquepied
+ADR;TYPE=WORK:;;;;Martinique;;France
+NOTE:Portfolio : https://marieangeliquepied.dev
+END:VCARD
