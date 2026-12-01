@@ -671,3 +671,502 @@ h1, h2, h3, h4 {
     * { transition-duration: 0.01ms !important; }
     .lanyard { animation: none !important; }
 }
+
+/* ============================================================
+   SECTION 3 — Dossiers empilés (accordéon), filtres & popup
+   ============================================================ */
+
+.stacks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: clamp(3rem, 7vw, 5.5rem);
+    /* jetons dossier (hérités par les descendants) */
+    --folder-light: #F9A8D4;
+    --folder: #F472B6;
+    --folder-dark: #DB2777;
+    --paper: #FFFFFF;
+}
+
+[data-theme="dark"] .stacks {
+    --folder-light: #F472B6;
+    --folder: #EC4899;
+    --folder-dark: #BE185D;
+    --paper: #F4ECF1;
+}
+
+/* ---------- Un dossier empilé ---------- */
+
+.stack {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(42, 26, 36, 0.05);
+    overflow: hidden;
+    transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.stack.is-open {
+    border-color: color-mix(in srgb, var(--primary-strong) 35%, var(--border));
+    box-shadow: 0 16px 40px rgba(190, 24, 93, 0.10);
+}
+
+.stack__tab {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 1.25rem clamp(1.1rem, 3vw, 1.75rem);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-family: var(--title-font);
+    font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+    font-weight: 700;
+}
+
+.stack__tab:focus-visible {
+    outline: 2px solid var(--primary-strong);
+    outline-offset: -3px;
+    border-radius: var(--radius);
+}
+
+/* petite icône dossier devant le libellé */
+.stack__fold {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 26px;
+    background: linear-gradient(160deg, var(--folder), var(--folder-dark));
+    border-radius: 5px 7px 7px 7px;
+}
+
+.stack__fold::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 2px;
+    width: 15px;
+    height: 8px;
+    background: var(--folder-dark);
+    border-radius: 4px 4px 0 0;
+}
+
+.stack__label { flex: 1 1 auto; }
+
+.stack__chev {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: var(--primary-strong);
+    transition: transform var(--transition);
+}
+
+.stack__chev svg { width: 20px; height: 20px; }
+
+.stack.is-open .stack__chev { transform: rotate(180deg); }
+
+/* ---------- Panneau animé (grid-rows 0fr → 1fr) ---------- */
+
+.stack__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stack.is-open .stack__panel {
+    grid-template-rows: 1fr;
+}
+
+.stack__inner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.stack.is-open .stack__inner {
+    padding-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+.stack__soon {
+    color: var(--text-light);
+    font-style: italic;
+    padding: 0.5rem 0 1rem;
+}
+
+/* ---------- Filtres ---------- */
+
+.pfilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.25rem 0 1.75rem;
+}
+
+.pfilter {
+    padding: 0.5rem 1.1rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition),
+        border-color var(--transition), transform var(--transition);
+}
+
+.pfilter:hover { transform: translateY(-2px); }
+
+.pfilter:focus-visible {
+    outline: 2px solid var(--primary-strong);
+    outline-offset: 2px;
+}
+
+.pfilter.is-active {
+    background: var(--primary-dark, #BE185D);
+    border-color: var(--primary-dark, #BE185D);
+    color: #fff;
+}
+
+/* ---------- Grille de cartes-dossiers ---------- */
+
+.pgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.25rem;
+    justify-items: center;
+}
+
+.pfolder {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 240px;
+}
+
+.pfolder[hidden] { display: none; }
+
+.pfolder__open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 0.5rem 0.75rem;
+    background: none;
+    border: 0;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pfolder__open:focus-visible {
+    outline: 2px solid var(--primary-strong);
+    outline-offset: 3px;
+}
+
+.pfolder__name {
+    font-family: var(--title-font);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+/* Le dossier décoratif */
+.folder {
+    position: relative;
+    display: block;
+    width: 160px;
+    height: 118px;
+    margin-inline: auto;
+    pointer-events: none;
+}
+
+.folder__tab {
+    position: absolute;
+    top: 0;
+    left: 14px;
+    width: 60px;
+    height: 24px;
+    background: var(--folder-dark);
+    border-radius: 11px 11px 0 0;
+    z-index: 0;
+}
+
+.folder__paper {
+    position: absolute;
+    inset-inline: 16px;
+    bottom: 14px;
+    height: 72px;
+    background: var(--paper);
+    border-radius: 7px;
+    box-shadow: 0 3px 8px rgba(17, 24, 39, 0.12);
+    z-index: 2;
+    transform-origin: bottom center;
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.folder__paper::before,
+.folder__paper::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(17, 24, 39, 0.10);
+}
+
+.folder__paper::before { top: 13px; }
+.folder__paper::after { top: 23px; right: 30px; }
+
+.folder__paper--a { inset-inline: 22px 26px; }
+.folder__paper--b { inset-inline: 16px; height: 76px; }
+
+.folder__front {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 68px;
+    background: linear-gradient(160deg, var(--folder-light), var(--folder));
+    border-radius: 15px;
+    z-index: 3;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35),
+        0 14px 26px rgba(190, 24, 93, 0.20);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pfolder:hover .pfolder__open,
+    .pfolder:focus-within .pfolder__open { transform: translateY(-6px); }
+
+    .pfolder:hover .folder__paper--a,
+    .pfolder:focus-within .folder__paper--a { transform: translateY(-16px) rotate(-7deg); }
+
+    .pfolder:hover .folder__paper--b,
+    .pfolder:focus-within .folder__paper--b { transform: translateY(-26px); }
+
+    .pfolder:hover .folder__front,
+    .pfolder:focus-within .folder__front { transform: translateY(3px); }
+}
+
+/* ---------- Méta (type + flèche) ---------- */
+
+.pfolder__meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.1rem;
+}
+
+.pfolder__type {
+    padding: 0.25rem 0.7rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-strong);
+}
+
+.pfolder__arrow {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--primary-strong);
+    font-size: 1.05rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform var(--transition), border-color var(--transition),
+        background var(--transition), color var(--transition);
+}
+
+.pfolder__arrow:hover,
+.pfolder__arrow:focus-visible {
+    transform: translate(2px, -2px);
+    border-color: var(--primary-strong);
+    background: var(--primary-dark, #BE185D);
+    color: #fff;
+}
+
+.pfolder__arrow:focus-visible { outline: 2px solid var(--primary-strong); outline-offset: 2px; }
+
+/* ============================================================
+   POPUP PROJET
+   ============================================================ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal[hidden] { display: none; }
+
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(42, 26, 36, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+.modal__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 2rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.30);
+}
+
+.modal__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+.modal__close:hover { border-color: var(--primary-strong); transform: translateY(-2px); }
+.modal__close:focus-visible { outline: 2px solid var(--primary-strong); outline-offset: 2px; }
+
+.modal__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding-right: 2.5rem;
+}
+
+.modal__title {
+    font-family: var(--title-font);
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    font-weight: 800;
+}
+
+.modal__badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.pj-status {
+    background: color-mix(in srgb, var(--primary-strong) 14%, transparent);
+    color: var(--primary-strong);
+    border-color: color-mix(in srgb, var(--primary-strong) 30%, var(--border));
+}
+
+.modal__body {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1.5rem;
+    color: var(--text-light);
+}
+
+.modal__body h4 {
+    color: var(--text);
+    font-family: var(--title-font);
+    font-size: 1.05rem;
+    margin-bottom: 0.35rem;
+}
+
+.pd-todo { font-style: italic; opacity: 0.85; }
+
+/* Galerie 3 appareils */
+.pd-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+}
+
+.pd-shot { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.pd-shot__ph {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 4;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--text-light);
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+.pd-shot figcaption {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.pd-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pd-stack li {
+    padding: 0.3rem 0.75rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+
+.pd-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+body.modal-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .modal { opacity: 0; transition: opacity 0.2s ease; }
+    .modal.is-open { opacity: 1; }
+    .modal__dialog {
+        transform: translateY(12px) scale(0.98);
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .modal.is-open .modal__dialog { transform: none; }
+}
+
+@media (max-width: 560px) {
+    .pd-gallery { grid-template-columns: 1fr; }
+    .modal__dialog { padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stack__panel { transition: none; }
+    .folder__paper, .folder__front, .pfolder__open { transition: none !important; }
+}

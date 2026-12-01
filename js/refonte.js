@@ -35,7 +35,47 @@
             "what.backend.title": "Développement back-end",
             "what.backend.desc": "Des API RESTful, des bases de données et des serveurs évolutifs.",
             "what.uiux.title": "UI / UX Design",
-            "what.uiux.desc": "Un design intuitif et soigné, avec des interfaces que les utilisateurs adorent."
+            "what.uiux.desc": "Un design intuitif et soigné, avec des interfaces que les utilisateurs adorent.",
+
+            "stack.projets": "Projets réalisés",
+            "stack.skills": "Compétences",
+            "stack.parcours": "Parcours",
+            "stack.procedure": "Procédure de travail",
+            "stack.soon": "Section à venir.",
+
+            "filter.all": "Tous",
+            "filter.saas": "SaaS",
+            "filter.site": "Site web",
+            "filter.app": "App mobile",
+            "filter.label": "Filtrer par type",
+
+            "type.saas": "SaaS",
+            "type.site": "Site web",
+            "type.app": "App mobile",
+
+            "proj.open": "Voir le détail",
+            "proj.visit": "Ouvrir le site",
+            "proj.close": "Fermer",
+            "proj.shots": "Captures à venir",
+            "proj.mobile": "Mobile",
+            "proj.tablet": "Tablette",
+            "proj.desktop": "Ordinateur",
+            "proj.description": "Description",
+            "proj.why": "Pourquoi ? Quel besoin ?",
+            "proj.process": "Processus de développement",
+            "proj.stack": "Stack utilisée",
+            "proj.next": "Prochaines étapes",
+            "proj.link": "Voir le site / l'app",
+            "proj.todo": "À compléter.",
+
+            "pj.timoun.status": "En développement",
+            "pj.timoun.desc": "Plateforme de mise en relation entre parents et professionnels de la garde d'enfants : recherche, profils, réservation et messagerie, avec authentification sécurisée.",
+            "pj.noread.status": "Déployé",
+            "pj.noread.desc": "Application de suivi de lecture installable (PWA) : bibliothèque personnelle, progression et statistiques, synchronisées en temps réel.",
+            "pj.trivy.status": "En développement",
+            "pj.trivy.desc": "Assistant de voyage qui aide à préparer sa valise : listes intelligentes selon la destination, la durée du séjour et la météo.",
+            "pj.eclaireurs.status": "En développement",
+            "pj.eclaireurs.desc": "Site web de l'association Les Éclaireurs, développé pendant mon stage. Pas encore déployé : démo à venir."
         },
         en: {
             "nav.projects": "Projects",
@@ -62,7 +102,47 @@
             "what.backend.title": "Back-end Development",
             "what.backend.desc": "RESTful APIs, databases and scalable servers.",
             "what.uiux.title": "UI / UX Design",
-            "what.uiux.desc": "Intuitive, beautiful design with interfaces users love."
+            "what.uiux.desc": "Intuitive, beautiful design with interfaces users love.",
+
+            "stack.projets": "Projects",
+            "stack.skills": "Skills",
+            "stack.parcours": "Background",
+            "stack.procedure": "How I work",
+            "stack.soon": "Section coming soon.",
+
+            "filter.all": "All",
+            "filter.saas": "SaaS",
+            "filter.site": "Website",
+            "filter.app": "Mobile app",
+            "filter.label": "Filter by type",
+
+            "type.saas": "SaaS",
+            "type.site": "Website",
+            "type.app": "Mobile app",
+
+            "proj.open": "View details",
+            "proj.visit": "Open site",
+            "proj.close": "Close",
+            "proj.shots": "Screenshots coming soon",
+            "proj.mobile": "Mobile",
+            "proj.tablet": "Tablet",
+            "proj.desktop": "Desktop",
+            "proj.description": "Description",
+            "proj.why": "Why? What need?",
+            "proj.process": "Development process",
+            "proj.stack": "Tech stack",
+            "proj.next": "Next steps",
+            "proj.link": "Visit site / app",
+            "proj.todo": "Coming soon.",
+
+            "pj.timoun.status": "In development",
+            "pj.timoun.desc": "Platform connecting parents with childcare professionals: search, profiles, booking and messaging, with secure authentication.",
+            "pj.noread.status": "Live",
+            "pj.noread.desc": "Installable reading-tracker app (PWA): personal library, progress and statistics, synced in real time.",
+            "pj.trivy.status": "In development",
+            "pj.trivy.desc": "Travel assistant that helps you pack your suitcase: smart lists based on destination, trip length and weather.",
+            "pj.eclaireurs.status": "In development",
+            "pj.eclaireurs.desc": "Website for the Les Éclaireurs association, built during my internship. Not deployed yet: demo coming soon."
         }
     };
 
@@ -104,6 +184,15 @@
     }
 
     setLang(pickInitial(), false);
+
+    // Exposé pour les autres scripts (popup projet) : traduction + langue courante
+    window.refonteI18n = {
+        t: function (key) {
+            const table = dict[current] || dict[DEFAULT];
+            return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : key;
+        },
+        lang: function () { return current; }
+    };
 
     if (btn) {
         btn.addEventListener("click", function () {

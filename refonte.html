@@ -167,10 +167,194 @@
             </div>
         </section>
 
+        <!-- ============ DOSSIERS EMPILÉS (accordéon) ============ -->
+        <section class="stacks wrap">
+
+            <!-- Projets réalisés -->
+            <div class="stack is-open" id="projets" data-stack>
+                <button class="stack__tab" type="button" aria-expanded="true" aria-controls="panel-projets">
+                    <span class="stack__fold" aria-hidden="true"></span>
+                    <span class="stack__label" data-i18n="stack.projets">Projets réalisés</span>
+                    <span class="stack__chev" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="stack__panel" id="panel-projets">
+                    <div class="stack__inner">
+
+                        <div class="pfilters" role="group" aria-label="Filtrer par type" data-i18n-aria="filter.label">
+                            <button class="pfilter is-active" type="button" data-filter="all" data-i18n="filter.all">Tous</button>
+                            <button class="pfilter" type="button" data-filter="saas" data-i18n="filter.saas">SaaS</button>
+                            <button class="pfilter" type="button" data-filter="site" data-i18n="filter.site">Site web</button>
+                            <button class="pfilter" type="button" data-filter="app" data-i18n="filter.app">App mobile</button>
+                        </div>
+
+                        <div class="pgrid">
+
+                            <!-- Ti Moun -->
+                            <article class="pfolder" data-type="saas">
+                                <button class="pfolder__open" type="button" data-project="timoun" aria-haspopup="dialog" aria-labelledby="pf-timoun">
+                                    <span class="folder" aria-hidden="true">
+                                        <span class="folder__tab"></span><span class="folder__paper folder__paper--a"></span><span class="folder__paper folder__paper--b"></span><span class="folder__front"></span>
+                                    </span>
+                                    <span class="pfolder__name" id="pf-timoun">Ti Moun</span>
+                                </button>
+                                <div class="pfolder__meta">
+                                    <span class="pfolder__type" data-i18n="type.saas">SaaS</span>
+                                    <a class="pfolder__arrow" href="https://ti-moun.fr/coming-soon" target="_blank" rel="noopener" aria-label="Ouvrir Ti Moun" data-i18n-aria="proj.visit">↗</a>
+                                </div>
+                                <div class="project-details" hidden>
+                                    <div class="pd-gallery">
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.mobile">Mobile</figcaption></figure>
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.tablet">Tablette</figcaption></figure>
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.desktop">Ordinateur</figcaption></figure>
+                                    </div>
+                                    <div class="pd-block"><h4 data-i18n="proj.description">Description</h4><p data-i18n="pj.timoun.desc">Plateforme de mise en relation entre parents et professionnels de la garde d'enfants.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.why">Pourquoi ? Quel besoin ?</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.process">Processus de développement</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.stack">Stack utilisée</h4><ul class="pd-stack"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>Vercel</li></ul></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.next">Prochaines étapes</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-links"><a class="btn btn--primary" href="https://ti-moun.fr/coming-soon" target="_blank" rel="noopener" data-i18n="proj.link">Voir le site / l'app</a></div>
+                                </div>
+                            </article>
+
+                            <!-- Les Éclaireurs -->
+                            <article class="pfolder" data-type="site">
+                                <button class="pfolder__open" type="button" data-project="eclaireurs" aria-haspopup="dialog" aria-labelledby="pf-eclaireurs">
+                                    <span class="folder" aria-hidden="true">
+                                        <span class="folder__tab"></span><span class="folder__paper folder__paper--a"></span><span class="folder__paper folder__paper--b"></span><span class="folder__front"></span>
+                                    </span>
+                                    <span class="pfolder__name" id="pf-eclaireurs">Les Éclaireurs</span>
+                                </button>
+                                <div class="pfolder__meta">
+                                    <span class="pfolder__type" data-i18n="type.site">Site web</span>
+                                </div>
+                                <div class="project-details" hidden>
+                                    <div class="pd-gallery">
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.mobile">Mobile</figcaption></figure>
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.tablet">Tablette</figcaption></figure>
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.desktop">Ordinateur</figcaption></figure>
+                                    </div>
+                                    <div class="pd-block"><h4 data-i18n="proj.description">Description</h4><p data-i18n="pj.eclaireurs.desc">Site web de l'association Les Éclaireurs, développé pendant mon stage.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.why">Pourquoi ? Quel besoin ?</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.process">Processus de développement</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.stack">Stack utilisée</h4><ul class="pd-stack"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>OVH</li></ul></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.next">Prochaines étapes</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                </div>
+                            </article>
+
+                            <!-- Noread -->
+                            <article class="pfolder" data-type="app">
+                                <button class="pfolder__open" type="button" data-project="noread" aria-haspopup="dialog" aria-labelledby="pf-noread">
+                                    <span class="folder" aria-hidden="true">
+                                        <span class="folder__tab"></span><span class="folder__paper folder__paper--a"></span><span class="folder__paper folder__paper--b"></span><span class="folder__front"></span>
+                                    </span>
+                                    <span class="pfolder__name" id="pf-noread">Noread</span>
+                                </button>
+                                <div class="pfolder__meta">
+                                    <span class="pfolder__type" data-i18n="type.app">App mobile</span>
+                                    <a class="pfolder__arrow" href="https://noread.app" target="_blank" rel="noopener" aria-label="Ouvrir Noread" data-i18n-aria="proj.visit">↗</a>
+                                </div>
+                                <div class="project-details" hidden>
+                                    <div class="pd-gallery">
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.mobile">Mobile</figcaption></figure>
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.tablet">Tablette</figcaption></figure>
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.desktop">Ordinateur</figcaption></figure>
+                                    </div>
+                                    <div class="pd-block"><h4 data-i18n="proj.description">Description</h4><p data-i18n="pj.noread.desc">Application de suivi de lecture installable (PWA).</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.why">Pourquoi ? Quel besoin ?</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.process">Processus de développement</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.stack">Stack utilisée</h4><ul class="pd-stack"><li>React</li><li>Supabase</li><li>PWA</li></ul></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.next">Prochaines étapes</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-links"><a class="btn btn--primary" href="https://noread.app" target="_blank" rel="noopener" data-i18n="proj.link">Voir le site / l'app</a></div>
+                                </div>
+                            </article>
+
+                            <!-- Trivy -->
+                            <article class="pfolder" data-type="app">
+                                <button class="pfolder__open" type="button" data-project="trivy" aria-haspopup="dialog" aria-labelledby="pf-trivy">
+                                    <span class="folder" aria-hidden="true">
+                                        <span class="folder__tab"></span><span class="folder__paper folder__paper--a"></span><span class="folder__paper folder__paper--b"></span><span class="folder__front"></span>
+                                    </span>
+                                    <span class="pfolder__name" id="pf-trivy">Trivy</span>
+                                </button>
+                                <div class="pfolder__meta">
+                                    <span class="pfolder__type" data-i18n="type.app">App mobile</span>
+                                    <a class="pfolder__arrow" href="https://trivy-outi.onrender.com/" target="_blank" rel="noopener" aria-label="Ouvrir Trivy" data-i18n-aria="proj.visit">↗</a>
+                                </div>
+                                <div class="project-details" hidden>
+                                    <div class="pd-gallery">
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.mobile">Mobile</figcaption></figure>
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.tablet">Tablette</figcaption></figure>
+                                        <figure class="pd-shot"><span class="pd-shot__ph" data-i18n="proj.shots">Captures à venir</span><figcaption data-i18n="proj.desktop">Ordinateur</figcaption></figure>
+                                    </div>
+                                    <div class="pd-block"><h4 data-i18n="proj.description">Description</h4><p data-i18n="pj.trivy.desc">Assistant de voyage qui aide à préparer sa valise.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.why">Pourquoi ? Quel besoin ?</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.process">Processus de développement</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.stack">Stack utilisée</h4><ul class="pd-stack"><li>Laravel</li></ul></div>
+                                    <div class="pd-block"><h4 data-i18n="proj.next">Prochaines étapes</h4><p class="pd-todo" data-i18n="proj.todo">À compléter.</p></div>
+                                    <div class="pd-links"><a class="btn btn--primary" href="https://trivy-outi.onrender.com/" target="_blank" rel="noopener" data-i18n="proj.link">Voir le site / l'app</a></div>
+                                </div>
+                            </article>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compétences (à venir) -->
+            <div class="stack" id="competences" data-stack>
+                <button class="stack__tab" type="button" aria-expanded="false" aria-controls="panel-skills">
+                    <span class="stack__fold" aria-hidden="true"></span>
+                    <span class="stack__label" data-i18n="stack.skills">Compétences</span>
+                    <span class="stack__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </button>
+                <div class="stack__panel" id="panel-skills"><div class="stack__inner"><p class="stack__soon" data-i18n="stack.soon">Section à venir.</p></div></div>
+            </div>
+
+            <!-- Parcours (à venir) -->
+            <div class="stack" id="parcours" data-stack>
+                <button class="stack__tab" type="button" aria-expanded="false" aria-controls="panel-parcours">
+                    <span class="stack__fold" aria-hidden="true"></span>
+                    <span class="stack__label" data-i18n="stack.parcours">Parcours</span>
+                    <span class="stack__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </button>
+                <div class="stack__panel" id="panel-parcours"><div class="stack__inner"><p class="stack__soon" data-i18n="stack.soon">Section à venir.</p></div></div>
+            </div>
+
+            <!-- Procédure de travail (à venir) -->
+            <div class="stack" id="procedure" data-stack>
+                <button class="stack__tab" type="button" aria-expanded="false" aria-controls="panel-procedure">
+                    <span class="stack__fold" aria-hidden="true"></span>
+                    <span class="stack__label" data-i18n="stack.procedure">Procédure de travail</span>
+                    <span class="stack__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+                </button>
+                <div class="stack__panel" id="panel-procedure"><div class="stack__inner"><p class="stack__soon" data-i18n="stack.soon">Section à venir.</p></div></div>
+            </div>
+
+        </section>
+
     </main>
+
+    <!-- ============ POPUP PROJET ============ -->
+    <div class="modal" id="pj-modal" hidden>
+        <div class="modal__backdrop" data-close-pj></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="pj-title" tabindex="-1">
+            <button type="button" class="modal__close" data-close-pj aria-label="Fermer" data-i18n-aria="proj.close"><span aria-hidden="true">&times;</span></button>
+            <header class="modal__head">
+                <h3 class="modal__title" id="pj-title"></h3>
+                <span class="modal__badges">
+                    <span class="pfolder__type pj-status"></span>
+                    <span class="pfolder__type pj-type"></span>
+                </span>
+            </header>
+            <div class="modal__body"></div>
+        </div>
+    </div>
 
     <script src="js/theme.js" defer></script>
     <script src="js/refonte.js" defer></script>
+    <script src="js/refonte-work.js" defer></script>
 
 </body>
 
