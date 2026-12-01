@@ -202,6 +202,40 @@ h1, h2, h3, h4 {
     color: var(--text);
 }
 
+/* Burger (masqué en desktop, visible sous 820px) */
+.rnav__burger {
+    display: none;
+}
+
+.burger {
+    position: relative;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: background var(--transition);
+}
+
+.burger::before,
+.burger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: transform var(--transition);
+}
+
+.burger::before { top: -6px; }
+.burger::after { top: 6px; }
+
+/* Ouvert : croix */
+.rnav.is-open .burger { background: transparent; }
+.rnav.is-open .burger::before { transform: translateY(6px) rotate(45deg); }
+.rnav.is-open .burger::after { transform: translateY(-6px) rotate(-45deg); }
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -564,7 +598,40 @@ h1, h2, h3, h4 {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 820px) {
-    .rnav__links { display: none; }
+
+    /* Navbar : menu burger */
+    .rnav__burger { display: grid; }
+    .rnav__sep { display: none; }
+    .rnav__inner { position: relative; }
+
+    .rnav__links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.6rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+    }
+
+    .rnav.is-open .rnav__links { display: flex; }
+
+    .rnav__links a {
+        display: block;
+        padding: 0.75rem 1rem;
+        border-radius: 12px;
+        font-size: 1rem;
+    }
+
+    .rnav__links a:hover {
+        background: var(--primary-soft);
+        color: var(--primary-strong);
+    }
 
     .hero {
         grid-template-columns: 1fr;

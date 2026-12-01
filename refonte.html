@@ -40,7 +40,7 @@
                 <a href="#hero" class="rnav__logo">MAP</a>
                 <span class="rnav__sep" aria-hidden="true"></span>
             </div>
-            <ul class="rnav__links">
+            <ul class="rnav__links" id="nav-menu">
                 <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
                 <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
                 <li><a href="#parcours" data-i18n="nav.parcours">Parcours</a></li>
@@ -55,6 +55,9 @@
                 </button>
                 <button type="button" id="theme-toggle" class="btn-icon" aria-label="Changer de thème">
                     <span aria-hidden="true">🌙</span>
+                </button>
+                <button type="button" id="nav-toggle" class="btn-icon rnav__burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="burger" aria-hidden="true"></span>
                 </button>
             </div>
         </nav>

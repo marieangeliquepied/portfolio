@@ -111,3 +111,41 @@
         });
     }
 })();
+
+/* ============================================================
+   NAVBAR — menu burger (mobile / tablette)
+   ============================================================ */
+
+(function () {
+    const nav = document.querySelector(".rnav");
+    const toggle = document.getElementById("nav-toggle");
+    const menu = document.getElementById("nav-menu");
+    if (!nav || !toggle || !menu) return;
+
+    function setOpen(open) {
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    toggle.addEventListener("click", function () {
+        setOpen(!nav.classList.contains("is-open"));
+    });
+
+    // Fermer au clic sur un lien du menu
+    menu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { setOpen(false); });
+    });
+
+    // Fermer au clic en dehors de la navbar
+    document.addEventListener("click", function (e) {
+        if (nav.classList.contains("is-open") && !nav.contains(e.target)) setOpen(false);
+    });
+
+    // Fermer avec Échap
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && nav.classList.contains("is-open")) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+})();
