@@ -54,26 +54,121 @@
             });
         });
 
-        // Ouvrir le dossier correspondant lors d'un clic sur un lien ancre (#projets, #competences, etc.)
-        function openByHash(hash) {
-            if (!hash || hash.length < 2) return;
-            const target = document.getElementById(hash.slice(1));
-            if (target && target.matches(".stack[data-stack]")) {
-                openStack(target);
+        /* Navigation par ancres (navbar, footer, boutons du hero).
+           Problème corrigé : le navigateur démarrait son défilement vers la section
+           pendant que le dossier précédent se refermait en s'animant. La cible bougeait
+           en route, d'où des arrivées trop hautes ou trop basses.
+           Ici : les autres dossiers se ferment instantanément (sans animation), puis on
+           calcule la position réelle de la cible et on défile une seule fois. */
+
+        function closeInstantly(stack) {
+            const panel = panelOf(stack);
+            panel.style.transition = "none";
+            setOpen(stack, false);
+            void panel.offsetHeight;          // force le recalcul de la mise en page
+            // on rétablit l'animation à l'image suivante (certains navigateurs mobiles
+            // la relanceraient sinon sur le changement qu'on vient de faire)
+            requestAnimationFrame(function () { panel.style.transition = ""; });
+        }
+
+        /* Décalage sous la navbar : valeur FIXE (position + hauteur de la barre + marge).
+           On ne mesure plus la barre à l'écran : sur mobile, la barre d'adresse du navigateur
+           se réduit / réapparaît pendant le défilement et faussait la mesure. */
+        function navOffset() {
+            const nav = document.querySelector(".rnav");
+            if (!nav) return 94;
+            const top = parseFloat(window.getComputedStyle(nav).top) || 0;
+            return top + nav.offsetHeight + 16;
+        }
+
+        function desiredTop(target) {
+            return Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - navOffset()));
+        }
+
+        // Saut immédiat, sans dépendre de l'option « instant » (non gérée par tous les Safari)
+        function jump(y) {
+            const root = document.documentElement;
+            const prev = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            window.scrollTo(0, y);
+            root.style.scrollBehavior = prev;
+        }
+
+        // Annule la vérification si l'utilisateur reprend la main (doigt, molette, clavier)
+        let navToken = 0;
+        ["touchstart", "wheel", "keydown"].forEach(function (evt) {
+            window.addEventListener(evt, function () { navToken++; }, { passive: true });
+        });
+
+        /* Une fois le défilement arrêté, on vérifie que la section est bien sous la navbar
+           et on corrige si un décalage de mise en page ou du navigateur l'a déplacée. */
+        function settle(target, token, tries) {
+            const startY = window.scrollY;
+            const t0 = performance.now();
+            let last = startY, still = 0, moved = false;
+
+            (function tick() {
+                if (token !== navToken) return;
+                const y = window.scrollY;
+                if (Math.abs(y - startY) > 1) moved = true;
+                still = Math.abs(y - last) < 1 ? still + 1 : 0;
+                last = y;
+                const elapsed = performance.now() - t0;
+                const stable = still >= 6 && (moved || elapsed > 600);
+
+                if (stable || elapsed > 3000) {
+                    const want = desiredTop(target);
+                    if (Math.abs(want - window.scrollY) > 3 && tries > 0) {
+                        jump(want);
+                        settle(target, token, tries - 1);
+                    }
+                    return;
+                }
+                requestAnimationFrame(tick);
+            })();
+        }
+
+        function goTo(hash, smooth) {
+            if (!hash || hash.length < 2) return false;
+            const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+            if (!target) return false;
+
+            const token = ++navToken;
+
+            if (target.matches(".stack[data-stack]")) {
+                stacks.forEach(function (s) { if (s !== target && s.classList.contains("is-open")) closeInstantly(s); });
+                setOpen(target, true);        // celui-ci s'ouvre avec l'animation, sous l'onglet : la position de l'onglet ne bouge pas
             }
+
+            const top = desiredTop(target);
+            if (smooth && !reduceMotion) {
+                window.scrollTo({ top: top, behavior: "smooth" });
+            } else {
+                jump(top);
+            }
+            settle(target, token, 3);
+            return true;
         }
 
         document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-            link.addEventListener("click", function () {
-                openByHash(link.getAttribute("href"));
+            link.addEventListener("click", function (e) {
+                const hash = link.getAttribute("href");
+                if (!hash || hash === "#") return;
+                if (!document.getElementById(decodeURIComponent(hash.slice(1)))) return;
+                e.preventDefault();
+                goTo(hash, true);
+                if (window.location.hash !== hash) history.pushState(null, "", hash);
             });
         });
 
-        window.addEventListener("hashchange", function () {
-            openByHash(window.location.hash);
-        });
+        // Boutons précédent / suivant du navigateur
+        window.addEventListener("hashchange", function () { goTo(window.location.hash, true); });
 
-        if (window.location.hash) openByHash(window.location.hash);
+        // Arrivée directe sur une URL avec ancre (ex. /#procedure) : on replace après le chargement complet
+        if (window.location.hash) {
+            goTo(window.location.hash, false);
+            window.addEventListener("load", function () { goTo(window.location.hash, false); });
+        }
     })();
 
     /* ---------- 2. Filtres projets ---------- */

@@ -2176,3 +2176,6 @@ body.modal-open { overflow: hidden; }
 
 .rfooter__legal a:hover,
 .rfooter__legal a:focus-visible { color: var(--primary-strong); }
+
+/* ---- Procédure : l'étape 7 (amélioration continue) occupe toute la largeur ---- */
+.proc-step--loop { grid-column: 1 / -1; }
