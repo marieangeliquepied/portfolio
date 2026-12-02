@@ -540,61 +540,94 @@
                 </div>
             </div>
 
+            <!-- Couverture avant du classeur (style intercalaire complet) -->
+            <div class="stacks__cover" aria-hidden="true">
+                <div class="stacks__cover-tab">
+                    <span>( 2026 )</span>
+                </div>
+                <div class="stacks__cover-body">
+                    <div class="stacks__cover-top">
+                        <svg class="stacks__flower" viewBox="0 0 64 64" fill="currentColor">
+                            <g transform="translate(32,32)">
+                                <path d="M0,-6 C6,-10 9,-20 4,-26 C1.5,-29 -1.5,-29 -4,-26 C-9,-20 -6,-10 0,-6 Z"/>
+                                <path d="M0,-6 C6,-10 9,-20 4,-26 C1.5,-29 -1.5,-29 -4,-26 C-9,-20 -6,-10 0,-6 Z" transform="rotate(60)"/>
+                                <path d="M0,-6 C6,-10 9,-20 4,-26 C1.5,-29 -1.5,-29 -4,-26 C-9,-20 -6,-10 0,-6 Z" transform="rotate(120)"/>
+                                <path d="M0,-6 C6,-10 9,-20 4,-26 C1.5,-29 -1.5,-29 -4,-26 C-9,-20 -6,-10 0,-6 Z" transform="rotate(180)"/>
+                                <path d="M0,-6 C6,-10 9,-20 4,-26 C1.5,-29 -1.5,-29 -4,-26 C-9,-20 -6,-10 0,-6 Z" transform="rotate(240)"/>
+                                <path d="M0,-6 C6,-10 9,-20 4,-26 C1.5,-29 -1.5,-29 -4,-26 C-9,-20 -6,-10 0,-6 Z" transform="rotate(300)"/>
+                                <circle r="4.5" opacity="0.55"/>
+                            </g>
+                        </svg>
+                        <p class="stacks__cover-meta">
+                            MARIE-ANGÉLIQUE PIED<br>
+                            FULL STACK WEB &amp; MOBILE<br>
+                            UI / UX DESIGN
+                        </p>
+                    </div>
+                    <p class="stacks__cover-title">Port<em>folio</em></p>
+                </div>
+            </div>
+
         </section>
 
         <!-- ============ MES SERVICES ============ -->
         <section id="services" class="services wrap">
             <h2 class="section-title section-title--center" data-i18n="services.title">Mes services</h2>
 
+            <!-- SVG clipPath pour l'encoche en pente du rabat givré (Projets) -->
+            <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+                <defs>
+                    <clipPath id="frosted-folder-clip" clipPathUnits="objectBoundingBox">
+                        <path d="M 0,0.12 C 0,0.03 0.03,0 0.09,0 L 0.46,0 C 0.51,0 0.54,0.03 0.57,0.08 L 0.62,0.16 C 0.64,0.19 0.67,0.20 0.72,0.20 L 0.91,0.20 C 0.97,0.20 1,0.24 1,0.32 L 1,0.88 C 1,0.96 0.96,1 0.90,1 L 0.10,1 C 0.04,1 0,0.96 0,0.88 Z" />
+                    </clipPath>
+                </defs>
+            </svg>
+
             <div class="srvgrid">
 
                 <article class="srvcard">
-                    <span class="folder" aria-hidden="true">
-                        <span class="folder__tab"></span>
-                        <span class="folder__back"></span>
-                        <span class="folder__paper folder__paper--a"></span>
-                        <span class="folder__paper folder__paper--b"></span>
-                        <span class="folder__paper folder__paper--c"></span>
-                        <span class="folder__front"></span>
+                    <span class="srvfolder" aria-hidden="true">
+                        <span class="srvfolder__tab"></span>
+                        <span class="srvfolder__back"></span>
+                        <span class="srvfolder__front">
+                            <svg class="srvfolder__star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.3L12 16.8l-5.7 3 1.1-6.3L2.9 9.1l6.3-.9L12 2.5z"/></svg>
+                        </span>
                     </span>
                     <h3 class="srvcard__title" data-i18n="services.mobile.title">Application mobile (iOS &amp; Android)</h3>
                     <p class="srvcard__desc" data-i18n="services.mobile.desc">Applications cross-platform fluides et soignées, adaptées à vos utilisateurs.</p>
                 </article>
 
                 <article class="srvcard">
-                    <span class="folder" aria-hidden="true">
-                        <span class="folder__tab"></span>
-                        <span class="folder__back"></span>
-                        <span class="folder__paper folder__paper--a"></span>
-                        <span class="folder__paper folder__paper--b"></span>
-                        <span class="folder__paper folder__paper--c"></span>
-                        <span class="folder__front"></span>
+                    <span class="srvfolder" aria-hidden="true">
+                        <span class="srvfolder__tab"></span>
+                        <span class="srvfolder__back"></span>
+                        <span class="srvfolder__front">
+                            <svg class="srvfolder__star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.3L12 16.8l-5.7 3 1.1-6.3L2.9 9.1l6.3-.9L12 2.5z"/></svg>
+                        </span>
                     </span>
                     <h3 class="srvcard__title" data-i18n="services.web.title">Application Web</h3>
                     <p class="srvcard__desc" data-i18n="services.web.desc">Sites vitrines et applications web sur mesure, rapides et responsives.</p>
                 </article>
 
                 <article class="srvcard">
-                    <span class="folder" aria-hidden="true">
-                        <span class="folder__tab"></span>
-                        <span class="folder__back"></span>
-                        <span class="folder__paper folder__paper--a"></span>
-                        <span class="folder__paper folder__paper--b"></span>
-                        <span class="folder__paper folder__paper--c"></span>
-                        <span class="folder__front"></span>
+                    <span class="srvfolder" aria-hidden="true">
+                        <span class="srvfolder__tab"></span>
+                        <span class="srvfolder__back"></span>
+                        <span class="srvfolder__front">
+                            <svg class="srvfolder__star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.3L12 16.8l-5.7 3 1.1-6.3L2.9 9.1l6.3-.9L12 2.5z"/></svg>
+                        </span>
                     </span>
                     <h3 class="srvcard__title" data-i18n="services.saas.title">SaaS</h3>
                     <p class="srvcard__desc" data-i18n="services.saas.desc">Plateformes complètes avec authentification, base de données et tableaux de bord.</p>
                 </article>
 
                 <article class="srvcard">
-                    <span class="folder" aria-hidden="true">
-                        <span class="folder__tab"></span>
-                        <span class="folder__back"></span>
-                        <span class="folder__paper folder__paper--a"></span>
-                        <span class="folder__paper folder__paper--b"></span>
-                        <span class="folder__paper folder__paper--c"></span>
-                        <span class="folder__front"></span>
+                    <span class="srvfolder" aria-hidden="true">
+                        <span class="srvfolder__tab"></span>
+                        <span class="srvfolder__back"></span>
+                        <span class="srvfolder__front">
+                            <svg class="srvfolder__star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.3L12 16.8l-5.7 3 1.1-6.3L2.9 9.1l6.3-.9L12 2.5z"/></svg>
+                        </span>
                     </span>
                     <h3 class="srvcard__title" data-i18n="services.uiux.title">Refonte UI/UX design</h3>
                     <p class="srvcard__desc" data-i18n="services.uiux.desc">Modernisation d'interfaces, maquettes Figma et amélioration de l'expérience.</p>
