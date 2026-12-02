@@ -1184,16 +1184,6 @@ h1, h2, h3, h4 {
     .pfolder:focus-within .folder__front { transform: translateY(3px); }
 }
 
-    .pfolder:hover .folder__paper--b,
-    .pfolder:focus-within .folder__paper--b { transform: translateY(-30px); }
-
-    .pfolder:hover .folder__paper--c,
-    .pfolder:focus-within .folder__paper--c { transform: translateY(-18px) rotate(8deg); }
-
-    .pfolder:hover .folder__front,
-    .pfolder:focus-within .folder__front { transform: translateY(3px); }
-}
-
 /* ---------- Méta (type + flèche) ---------- */
 
 .pfolder__meta {
@@ -1940,11 +1930,8 @@ body.modal-open { overflow: hidden; }
 /* Services sur écran tactile : les papiers sortent quand la carte est visible
    (pas de survol sur téléphone) */
 @media (prefers-reduced-motion: no-preference) {
-    .srvcard.is-peek .folder { transform: translateY(-6px); }
-    .srvcard.is-peek .folder__paper--a { transform: translateY(-18px) rotate(-8deg); }
-    .srvcard.is-peek .folder__paper--b { transform: translateY(-30px); }
-    .srvcard.is-peek .folder__paper--c { transform: translateY(-18px) rotate(8deg); }
-    .srvcard.is-peek .folder__front { transform: translateY(3px); }
+    .srvcard.is-peek .srvfolder { transform: translateY(-6px); }
+    .srvcard.is-peek .srvfolder__front { transform: translateY(2px); }
 }
 
 /* ============================================================
@@ -2179,3 +2166,6 @@ body.modal-open { overflow: hidden; }
 
 /* ---- Procédure : l'étape 7 (amélioration continue) occupe toute la largeur ---- */
 .proc-step--loop { grid-column: 1 / -1; }
+
+/* Fiche des projets : au repos, seul le nom dépasse du dossier (pas un bout d'étiquette) */
+.folder__sheet { transform: translateY(9px); }
