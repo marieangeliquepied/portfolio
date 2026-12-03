@@ -306,4 +306,17 @@
 
         cards.forEach(function (c) { io.observe(c); });
     })();
+    /* ---------- 5. Parcours : « + d'autres expériences / formations » ---------- */
+    (function () {
+        document.querySelectorAll(".tl-more__btn").forEach(function (btn) {
+            const zone = document.getElementById(btn.getAttribute("aria-controls"));
+            if (!zone) return;
+            btn.addEventListener("click", function () {
+                const open = !zone.classList.contains("is-open");
+                zone.classList.toggle("is-open", open);
+                btn.setAttribute("aria-expanded", open ? "true" : "false");
+                if (open) { zone.removeAttribute("inert"); } else { zone.setAttribute("inert", ""); }
+            });
+        });
+    })();
 })();

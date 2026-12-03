@@ -1610,15 +1610,7 @@ body.modal-open { overflow: hidden; }
     .parcours { grid-template-columns: 1fr; }
 }
 
-.tl-item--more {
-    padding: 0.65rem 1rem;
-    background: transparent;
-    border-style: dashed;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--text-light);
-    font-style: italic;
-}
+/* (l'ancien bloc statique « + d'autres… » est remplacé par le bouton .tl-more__btn) */
 
 /* ============================================================
    PROCÉDURE DE TRAVAIL — 6 étapes
@@ -2169,3 +2161,81 @@ body.modal-open { overflow: hidden; }
 
 /* Fiche des projets : au repos, seul le nom dépasse du dossier (pas un bout d'étiquette) */
 .folder__sheet { transform: translateY(9px); }
+
+/* ============================================================
+   PARCOURS — « + d'autres expériences / formations » (déplie / replie)
+   ============================================================ */
+
+/* Zone repliable, dans la frise (la ligne et les points restent continus) */
+.tl-extra {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: -1.15rem;                 /* annule l'écart de la frise quand c'est replié */
+    transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        margin-top 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tl-extra.is-open {
+    grid-template-rows: 1fr;
+    margin-top: 0;
+}
+
+/* on élargit la zone coupée vers la gauche pour que les points de la frise restent visibles */
+.tl-extra__clip {
+    min-height: 0;
+    overflow: hidden;
+    margin-left: -1.25rem;
+    padding-left: 1.25rem;
+}
+
+.tl-extra__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tl-more { list-style: none; }
+
+.tl-more__btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-align: left;
+    background: transparent;
+    border: 1px dashed color-mix(in srgb, var(--primary-strong) 45%, var(--border));
+    border-radius: 14px;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.tl-more__btn:hover {
+    color: var(--primary-strong);
+    border-color: var(--primary-strong);
+    background: var(--primary-soft);
+}
+
+.tl-more__btn:focus-visible {
+    outline: 2px solid var(--primary-strong);
+    outline-offset: 2px;
+}
+
+.tl-more__chev { flex: none; transition: transform 0.3s ease; }
+.tl-more__btn[aria-expanded="true"] .tl-more__chev { transform: rotate(180deg); }
+
+/* un seul des deux libellés est visible : « + d'autres… » ou « Masquer… » */
+.tl-more__less { display: none; }
+.tl-more__btn[aria-expanded="true"] .tl-more__more { display: none; }
+.tl-more__btn[aria-expanded="true"] .tl-more__less { display: inline; }
+
+@media (prefers-reduced-motion: reduce) {
+    .tl-extra, .tl-more__chev { transition: none; }
+}
