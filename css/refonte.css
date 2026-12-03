@@ -2239,3 +2239,36 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .tl-extra, .tl-more__chev { transition: none; }
 }
+
+/* ============================================================
+   COMPÉTENCES — « Autres compétences » (hors développement), en fin de section
+   ============================================================ */
+
+.skmore__heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.25rem 0 1.1rem;
+    font-family: var(--title-font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.skmore__heading::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: color-mix(in srgb, var(--primary-strong) 25%, transparent);
+}
+
+.skgrid--more {
+    grid-template-columns: repeat(2, 1fr);
+    padding-top: 0;
+}
+
+@media (max-width: 900px) {
+    .skgrid--more { grid-template-columns: 1fr; }
+}
